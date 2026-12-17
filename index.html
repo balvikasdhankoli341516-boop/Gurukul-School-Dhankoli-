@@ -1,2191 +1,1246 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Gurukul Online App — Gurukul Senior Secondary School, Dhankoli</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --surface-alt: #F1F5F9;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --navy: #0F2942;
-      --navy-hover: #173A5C;
-      --accent: #1D4ED8;
-      --accent-soft: #EFF6FF;
-      --accent-border: #BFDBFE;
-      --green: #15803D;
-      --green-soft: #F0FDF4;
-      --green-border: #BBF7D0;
-      --amber: #B45309;
-      --amber-soft: #FFFBEB;
-      --amber-border: #FDE68A;
-      --red: #DC2626;
-      --red-soft: #FEF2F2;
-      --red-border: #FECACA;
-      --ink: #0F172A;
-      --ink-2: #475569;
-      --ink-3: #64748B;
-      --sidebar-w: 240px;
-      --topbar-h: 64px;
-      --radius: 14px;
-      --radius-sm: 10px;
-      --shadow-sm: 0 1px 2px rgba(15, 41, 66, 0.04), 0 1px 3px rgba(15, 41, 66, 0.03);
-      --shadow-md: 0 10px 28px rgba(15, 41, 66, 0.09);
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-strong: rgba(255, 255, 255, 0.96);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --ink-3: #64748b;
+      --shadow-card: 0 20px 48px -12px rgba(15, 23, 42, 0.18), 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-btn: 0 10px 22px -6px rgba(15, 23, 42, 0.25);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
-      margin: 0; padding: 0;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
       font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
       color: var(--ink);
-      font-size: 14.5px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font-family: inherit; }
-    button { cursor: pointer; }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+
+    /* Animated Multicolor Aurora Mesh Background */
+    body {
+      background: linear-gradient(125deg, #4f46e5, #06b6d4, #ec4899, #f59e0b, #10b981, #6366f1);
+      background-size: 360% 360%;
+      animation: auroraFlow 16s ease infinite;
+      display: flex;
+      justify-content: center;
+      padding: 16px 12px 32px;
     }
-    .hidden { display: none !important; }
-    .tabular { font-variant-numeric: tabular-nums; }
 
-    /* Shell Layout */
-    .shell { display: flex; min-height: 100vh; }
+    @keyframes auroraFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
-    .sidebar {
-      width: var(--sidebar-w);
-      background: var(--surface);
-      border-right: 1px solid var(--border);
+    /* Decorative Floating Soft Orbs */
+    .bg-orb {
       position: fixed;
-      inset: 0 auto 0 0;
-      display: flex;
-      flex-direction: column;
-      z-index: 40;
-      transition: transform 0.22s ease;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
     }
-    .sidebar-brand {
-      height: var(--topbar-h);
-      padding: 0 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .logo-box {
-      width: 38px; height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden; flex-shrink: 0; padding: 3px;
-      user-select: none;
-    }
-    .logo-box img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-    .brand-name { font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.25; }
-    .brand-loc { font-size: 11px; color: var(--ink-3); font-weight: 500; }
+    .orb-1 { width: 240px; height: 240px; background: #f43f5e; top: -60px; left: -60px; }
+    .orb-2 { width: 260px; height: 260px; background: #22d3ee; bottom: -70px; right: -60px; }
+    .orb-3 { width: 200px; height: 200px; background: #fbbf24; top: 42%; right: -50px; }
 
-    .sidebar-nav {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .nav-section-title {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-3);
-      padding: 8px 12px 4px;
-    }
-    .nav-item {
+    /* Main Mobile-First Single-Column Wrapper */
+    .page-wrap {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      min-height: 44px;
-      padding: 0 12px;
-      border: none;
-      background: transparent;
-      border-radius: var(--radius-sm);
-      color: var(--ink-2);
-      font-size: 13.5px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: left;
-      transition: background 0.14s, color 0.14s;
-    }
-    .nav-item:hover { background: var(--bg); color: var(--navy); }
-    .nav-item.active { background: var(--accent-soft); color: var(--accent); }
-
-    .sidebar-footer {
-      padding: 14px;
-      border-top: 1px solid var(--border);
-      background: var(--bg);
+      max-width: 460px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-    .sos-quick {
-      width: 100%;
-      min-height: 44px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--red-border);
-      background: var(--red-soft);
-      color: var(--red);
-      font-size: 12.5px;
-      font-weight: 700;
-      display: flex; align-items: center; justify-content: center; gap: 7px;
-      transition: background 0.14s;
-    }
-    .sos-quick:hover { background: #FEE2E2; }
-
-    .main-col {
-      flex: 1;
-      margin-left: var(--sidebar-w);
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
+      gap: 14px;
     }
 
-    .topbar {
-      height: var(--topbar-h);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 20px;
+    /* Frosted Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+    }
+
+    /* Top Bar: Language Toggle + Pulsing Notification Bell */
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--glass-strong);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
     }
-    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .menu-btn {
-      display: none;
-      width: 44px; height: 44px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: var(--radius-sm);
-      align-items: center; justify-content: center;
-      color: var(--navy);
-      flex-shrink: 0;
-    }
-    .mobile-logo-trigger {
-      display: none;
-      width: 36px; height: 36px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      padding: 2px;
-      align-items: center; justify-content: center;
-      flex-shrink: 0;
-      user-select: none;
-    }
-    .mobile-logo-trigger img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-    .topbar-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .icon-btn {
-      min-width: 40px; height: 40px;
-      padding: 0 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: var(--radius-sm);
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      color: var(--navy);
-      font-size: 12.5px; font-weight: 600;
-      transition: background 0.14s, border-color 0.14s;
-    }
-    .icon-btn:hover { background: var(--surface-alt); border-color: var(--border-strong); }
 
-    .lang-toggle {
+    .lang-pill {
       display: inline-flex;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      background: #f1f5f9;
       padding: 3px;
+      border-radius: 999px;
+      border: 1px solid #e2e8f0;
     }
+
     .lang-btn {
       border: none;
       background: transparent;
-      min-height: 32px;
-      padding: 0 10px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-3);
-      transition: all 0.14s;
-    }
-    .lang-btn.active { background: var(--surface); color: var(--navy); box-shadow: var(--shadow-sm); }
-
-    /* Notice Banner */
-    .notice-bar {
-      background: var(--accent-soft);
-      border-bottom: 1px solid var(--accent-border);
-      color: var(--navy);
-      padding: 10px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      color: var(--ink-2);
+      font-family: inherit;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .notice-bar.amber { background: var(--amber-soft); border-color: var(--amber-border); color: #78350F; }
-    .notice-bar.red { background: var(--red-soft); border-color: var(--red-border); color: #991B1B; font-weight: 600; }
 
-    /* Main Workspace */
-    .workspace {
-      flex: 1;
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 24px 20px 36px;
+    .lang-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #ec4899);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+
+    .bell-btn {
+      position: relative;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .bell-btn:active { transform: scale(0.92); }
+    .bell-btn::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid rgba(236, 72, 153, 0.55);
+      animation: bellPulse 2s ease-out infinite;
+    }
+    .bell-dot {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fef08a;
+      border: 1.5px solid #be185d;
+    }
+    @keyframes bellPulse {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
+    /* School Hero Section */
+    .hero {
+      text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      align-items: center;
+      gap: 10px;
+      padding: 22px 18px 20px;
     }
 
-    /* Cards & Controls */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
+    .logo-ring {
+      width: 86px;
+      height: 86px;
+      border-radius: 24px;
+      padding: 4px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4, #ec4899, #f59e0b);
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .p-4 { padding: 16px; }
-    .p-5 { padding: 20px; }
-    .p-6 { padding: 24px; }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: var(--radius-sm);
-      font-size: 13.5px;
-      font-weight: 600;
-      border: 1px solid transparent;
-      transition: background 0.14s, border-color 0.14s, opacity 0.14s;
-      white-space: nowrap;
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
     }
-    .btn:disabled { opacity: 0.58; cursor: not-allowed; }
-    .btn-sm { min-height: 36px; padding: 0 12px; font-size: 12.5px; }
-    .btn-block { width: 100%; }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-navy:hover:not(:disabled) { background: var(--navy-hover); }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover:not(:disabled) { background: #1E40AF; }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-green:hover:not(:disabled) { background: #166534; }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-red:hover:not(:disabled) { background: #B91C1C; }
-    .btn-outline { background: var(--surface); color: var(--navy); border-color: var(--border-strong); }
-    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); }
-    .btn-soft { background: var(--surface-alt); color: var(--navy); border-color: var(--border); }
-    .btn-soft:hover:not(:disabled) { background: #E2E8F0; }
 
-    .badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 9px;
+    .logo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .official-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 11.5px;
-      font-weight: 600;
-      border: 1px solid transparent;
-      white-space: nowrap;
-    }
-    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .badge-green { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
-    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
-    .badge-slate { background: var(--surface-alt); color: var(--ink-2); border-color: var(--border); }
-    .badge-blue { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
-    .badge-red { background: var(--red-soft); color: var(--red); border-color: var(--red-border); }
-
-    .input, .select, .textarea {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 14px;
-      transition: border-color 0.14s, box-shadow 0.14s;
-    }
-    .textarea { min-height: 92px; resize: vertical; }
-    .input:focus, .select:focus, .textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-    }
-    .label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
-
-    /* Grids */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-
-    /* Hero */
-    .hero-card {
-      background: linear-gradient(135deg, #0F2942 0%, #173E63 100%);
-      color: #FFFFFF;
-      border-radius: 16px;
-      padding: 26px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .hero-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .hero-logo {
-      width: 64px; height: 64px;
-      border-radius: 14px;
-      background: #FFFFFF;
-      padding: 6px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      user-select: none;
-    }
-    .hero-logo img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-    .hero-search {
-      display: flex; align-items: center; gap: 10px;
-      background: #FFFFFF;
-      border-radius: var(--radius-sm);
-      padding: 4px 12px;
-      min-height: 46px;
-      color: var(--ink-3);
-    }
-    .hero-search input {
-      border: none; outline: none; flex: 1; font-size: 14px; color: var(--ink); background: transparent; min-height: 36px;
+      font-weight: 700;
+      color: #065f46;
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      border: 1px solid #6ee7b7;
     }
 
-    /* Accordions */
-    details.acc {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
+    .hero-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+      background: linear-gradient(135deg, #1e1b4b, #4f46e5, #db2777);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    details.acc summary {
-      padding: 14px 16px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--navy);
-      cursor: pointer;
-      list-style: none;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      min-height: 48px;
-    }
-    details.acc summary::-webkit-details-marker { display: none; }
-    details.acc .acc-body {
-      padding: 12px 16px 16px;
-      border-top: 1px solid var(--border);
-      color: var(--ink-2);
+
+    .hero-school {
+      margin: 0;
       font-size: 13.5px;
-      line-height: 1.65;
-      background: #FAFCFF;
-    }
-
-    /* Admin Tabs */
-    .tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 5px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      -webkit-overflow-scrolling: touch;
-    }
-    .tab-btn {
-      border: none;
-      background: transparent;
-      min-height: 38px;
-      padding: 0 13px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink-2);
-      white-space: nowrap;
-      flex-shrink: 0;
     }
-    .tab-btn:hover { background: var(--surface-alt); color: var(--navy); }
-    .tab-btn.active { background: var(--navy); color: #fff; }
 
-    /* Tables */
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
-    th {
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      padding: 11px 14px;
+    .hero-sub {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      line-height: 1.45;
+      max-width: 340px;
+    }
+
+    /* Feature Pill Strip */
+    .feature-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .f-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-3);
-      white-space: nowrap;
+      border: 1px solid transparent;
     }
-    td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    tr:last-child td { border-bottom: none; }
+    .fp-1 { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+    .fp-2 { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .fp-3 { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .fp-4 { background: #fef3c7; color: #92400e; border-color: #fde68a; }
 
-    /* Footer */
-    .footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 22px 20px;
-      margin-top: auto;
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
     }
-    .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 20px;
-      font-size: 13px;
+    .sec-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .ver-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e0e7ff, #fce7f3);
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
     }
 
-    /* Mobile Bottom Bar */
-    .bottom-nav {
-      display: none;
-      position: fixed;
-      inset: auto 0 0 0;
-      z-index: 35;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      grid-template-columns: repeat(5, 1fr);
+    /* Store Buttons List */
+    .store-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
     }
-    .bnav-btn {
-      min-height: 58px;
+
+    .store-btn {
+      position: relative;
+      width: 100%;
       border: none;
-      background: transparent;
-      color: var(--ink-3);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      font-size: 10.5px;
-      font-weight: 600;
-      border-top: 2px solid transparent;
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: left;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      overflow: hidden;
+      font-family: inherit;
     }
-    .bnav-btn.active { color: var(--accent); border-top-color: var(--accent); background: var(--accent-soft); }
-
-    /* Floating Help Chat Button */
-    .fab-chat {
-      position: fixed;
-      right: 18px;
-      bottom: 22px;
-      z-index: 34;
-      width: 54px; height: 54px;
-      border-radius: 50%;
-      border: none;
-      background: var(--navy);
-      color: #fff;
-      box-shadow: 0 8px 22px rgba(15, 41, 66, 0.28);
-      display: flex; align-items: center; justify-content: center;
-      transition: transform 0.15s, background 0.15s;
+    .store-btn:active {
+      transform: scale(0.975);
     }
-    .fab-chat:hover { transform: scale(1.05); background: var(--navy-hover); }
-
-    /* Modals & Backdrops */
-    .backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 38; }
-    .modal-overlay {
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(15, 23, 42, 0.5);
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px;
-    }
-    .modal-box {
-      width: 100%; max-width: 480px;
-      max-height: 90vh; overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-md);
+    .store-btn.recommended {
+      outline: 3px solid #fde047;
+      outline-offset: 2px;
     }
 
-    /* Toasts */
-    #toast-root {
-      position: fixed; top: 16px; right: 16px; z-index: 150;
-      display: flex; flex-direction: column; gap: 8px;
-      max-width: 340px; width: calc(100vw - 32px);
+    /* Distinct Multicolor Gradients */
+    .grad-play { background: linear-gradient(135deg, #0ea5e9 0%, #10b981 52%, #f59e0b 100%); }
+    .grad-indus { background: linear-gradient(135deg, #6d28d9 0%, #4f46e5 55%, #7c3aed 100%); }
+    .grad-oppo { background: linear-gradient(135deg, #059669 0%, #0d9488 100%); }
+    .grad-vivo { background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%); }
+    .grad-samsung { background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%); }
+    .grad-xiaomi { background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%); }
+    .grad-other {
+      background: linear-gradient(135deg, #db2777 0%, #f43f5e 50%, #fb7185 100%);
+      margin-top: 4px;
+    }
+
+    /* Shimmer on Final Highlighted Button */
+    .grad-other::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3.2s infinite;
       pointer-events: none;
     }
-    .toast {
+    @keyframes shimmer {
+      0% { left: -120%; }
+      45%, 100% { left: 160%; }
+    }
+
+    .store-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .store-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .store-top-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .store-name {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .store-sub {
+      font-size: 11.8px;
+      opacity: 0.92;
+      line-height: 1.3;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .pill-live { background: #fef08a; color: #713f12; }
+    .pill-soon { background: rgba(15, 23, 42, 0.28); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); }
+    .pill-best { background: #ffffff; color: #1e1b4b; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16); }
+
+    .store-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Utility Bar: WhatsApp + QR */
+    .util-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .util-btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.24);
+      transition: transform 0.15s ease;
+    }
+    .util-btn:active { transform: scale(0.96); }
+    .util-wa { background: linear-gradient(135deg, #16a34a, #22c55e); }
+    .util-qr { background: linear-gradient(135deg, #4f46e5, #06b6d4); }
+
+    /* Footer */
+    .footer-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 16px;
+    }
+    .footer-school {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .footer-addr {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+    .call-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .call-btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+      background: linear-gradient(135deg, #f8fafc, #e0f2fe);
+      border: 1.5px solid #bae6fd;
+      transition: transform 0.14s ease;
+    }
+    .call-btn:active { transform: scale(0.95); }
+
+    /* Floating Android-Style In-Page Notification Toast */
+    .notif-toast {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translate(-50%, -150%);
+      width: calc(100% - 24px);
+      max-width: 440px;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 20px;
+      border: 2px solid transparent;
+      background-image: linear-gradient(#ffffff, #ffffff), linear-gradient(135deg, #4f46e5, #ec4899, #f59e0b, #10b981);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      box-shadow: 0 22px 45px rgba(15, 23, 42, 0.28);
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .notif-toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
       pointer-events: auto;
+    }
+
+    .notif-icon {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 4px;
+    }
+    .notif-icon img { width: 100%; height: 100%; object-fit: contain; }
+    .notif-ripple {
+      position: absolute;
+      inset: -4px;
+      border-radius: 15px;
+      border: 2px solid #ec4899;
+      animation: notifRing 1.5s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes notifRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+
+    .notif-body { flex: 1; min-width: 0; }
+    .notif-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .notif-app {
+      font-size: 12px;
+      font-weight: 800;
+      color: #4f46e5;
+    }
+    .notif-time {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #16a34a;
+      background: #dcfce7;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .notif-msg {
+      margin: 0;
+      font-size: 12.8px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .notif-close {
+      border: none;
+      background: #f1f5f9;
+      color: var(--ink-2);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Welcome Greeting Overlay + Confetti */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      transition: opacity 0.28s ease;
+    }
+    .overlay.hidden {
+      display: none !important;
+    }
+
+    .welcome-card {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.35);
+      overflow: hidden;
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.88) translateY(16px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .welcome-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981, #f59e0b, #ec4899);
+    }
+
+    .confetti-box {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .confetti {
+      position: absolute;
+      top: -12px;
+      width: 8px;
+      height: 14px;
+      border-radius: 3px;
+      opacity: 0.9;
+      animation: confettiFall 2.8s linear infinite;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(380px) rotate(360deg); opacity: 0; }
+    }
+
+    .welcome-title {
+      margin: 14px 0 8px;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.3;
+      background: linear-gradient(135deg, #4f46e5, #db2777, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .welcome-text {
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    .welcome-cta {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, #4f46e5, #ec4899, #f59e0b);
+      box-shadow: 0 12px 26px rgba(236, 72, 153, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .welcome-cta:active { transform: scale(0.96); }
+
+    /* QR Modal */
+    .qr-card {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 26px 56px rgba(15, 23, 42, 0.35);
+      animation: popIn 0.26s ease;
+    }
+    .qr-frame {
+      margin: 14px auto;
+      width: 214px;
+      height: 214px;
+      padding: 10px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .qr-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .qr-btn {
+      width: 100%;
+      border: none;
+      border-radius: 13px;
       padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 13px; font-weight: 600; color: #fff;
-      box-shadow: var(--shadow-md);
-      display: flex; align-items: center; gap: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .toast.success { background: var(--green); }
-    .toast.info { background: var(--navy); }
-    .toast.error { background: var(--red); }
+    .qr-btn-primary { background: linear-gradient(135deg, #4f46e5, #06b6d4); color: #ffffff; }
+    .qr-btn-soft { background: #f1f5f9; color: var(--ink); }
 
-    /* Utilities */
-    .flex { display: flex; }
-    .flex-col { flex-direction: column; }
-    .items-center { align-items: center; }
-    .items-start { align-items: flex-start; }
-    .justify-between { justify-content: space-between; }
-    .flex-wrap { flex-wrap: wrap; }
-    .gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; }
-    .text-xs { font-size: 12px; } .text-sm { font-size: 13.5px; } .text-lg { font-size: 18px; } .text-xl { font-size: 22px; }
-    .font-bold { font-weight: 700; } .font-semibold { font-weight: 600; }
-    .text-navy { color: var(--navy); } .text-2 { color: var(--ink-2); } .text-3 { color: var(--ink-3); }
-    .text-green { color: var(--green); } .text-red { color: var(--red); } .text-accent { color: var(--accent); }
-    .mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; }
-
-    /* Bar Chart (Admin only) */
-    .bar-track { height: 8px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
-
-    /* Responsive */
-    @media (max-width: 1023px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
-      .main-col { margin-left: 0; }
-      .menu-btn { display: inline-flex; }
-      .mobile-logo-trigger { display: inline-flex; }
-      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .footer-inner { grid-template-columns: 1fr; }
-      .bottom-nav { display: grid; }
-      .workspace { padding: 16px 14px calc(92px + env(safe-area-inset-bottom, 0px)); }
-      .footer { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
-      .fab-chat { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); right: 14px; }
-    }
-    @media (max-width: 639px) {
-      .topbar { padding: 0 12px; }
-      .hero-card { padding: 20px; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .share-txt { display: none; }
-    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div id="toast-root" aria-live="polite"></div>
-  <div id="sidebar-backdrop" class="backdrop hidden" onclick="closeSidebar()"></div>
+  <!-- Decorative Soft Color Orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
 
-  <div class="shell">
-    <!-- Left Sidebar (Student-only navigation) -->
-    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
-      <div class="sidebar-brand">
-        <div class="logo-box" id="side-logo-trigger" onclick="handleSecretLogoTap()">
-          <img id="side-logo-img" src="https://gsssdhankoli.github.io/Logo.png/logo.png" alt="School Logo"
-               onerror="this.style.display='none'; document.getElementById('side-logo-fb').classList.remove('hidden');" />
-          <svg id="side-logo-fb" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F2942" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <div style="min-width:0;">
-          <div class="brand-name" id="side-school-name">Gurukul Sr. Sec. School</div>
-          <div class="brand-loc" id="side-school-loc">Dhankoli, Rajasthan</div>
+  <!-- Floating Android-Style In-Page Notification Toast -->
+  <div id="notif-toast" class="notif-toast" role="status" aria-live="polite">
+    <div class="notif-icon">
+      <div class="notif-ripple"></div>
+      <img src="https://gsssdhankoli.github.io/Logo.png/logo.png" alt="Logo"
+           onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+      <svg class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+    </div>
+    <div class="notif-body">
+      <div class="notif-head">
+        <span class="notif-app" id="notif-title">Gurukul Online App</span>
+        <span class="notif-time" id="notif-time">अभी</span>
+      </div>
+      <p class="notif-msg" id="notif-msg"></p>
+    </div>
+    <button class="notif-close" onclick="hideNotification()" aria-label="Close">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- Welcome Greeting Overlay -->
+  <div id="welcome-overlay" class="overlay">
+    <div class="welcome-card">
+      <div class="welcome-strip"></div>
+      <div class="confetti-box" id="confetti-box"></div>
+      <div class="logo-ring" style="margin: 0 auto;">
+        <div class="logo-inner">
+          <img src="https://gsssdhankoli.github.io/Logo.png/logo.png" alt="Gurukul Logo"
+               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <svg class="hidden" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
         </div>
       </div>
-      <nav class="sidebar-nav" id="sidebar-nav"></nav>
-      <div class="sidebar-footer">
-        <button class="sos-quick" onclick="navigate('safety')" id="side-sos-btn"></button>
-      </div>
-    </aside>
-
-    <!-- Main Column -->
-    <div class="main-col">
-      <!-- Top Bar -->
-      <header class="topbar">
-        <div class="topbar-left">
-          <button class="menu-btn" onclick="openSidebar()" aria-label="Open menu" id="menu-btn"></button>
-          <div class="mobile-logo-trigger" id="mob-logo-trigger" onclick="handleSecretLogoTap()">
-            <img id="mob-logo-img" src="https://gsssdhankoli.github.io/Logo.png/logo.png" alt="School Logo"
-                 onerror="this.style.display='none'; document.getElementById('mob-logo-fb').classList.remove('hidden');" />
-            <svg id="mob-logo-fb" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F2942" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <div class="topbar-title" id="topbar-title">Gurukul Online App</div>
-        </div>
-        <div class="topbar-right">
-          <button class="icon-btn" onclick="openShareModal()" aria-label="Share or QR" id="share-top-btn"></button>
-          <div class="lang-toggle" role="group" aria-label="Language">
-            <button id="lang-en" class="lang-btn active" onclick="setLang('en')">English</button>
-            <button id="lang-hi" class="lang-btn" onclick="setLang('hi')">हिंदी</button>
-          </div>
-        </div>
-      </header>
-
-      <!-- Dismissible Notice Banner -->
-      <div id="notice-slot"></div>
-
-      <!-- Dynamic Workspace -->
-      <main id="workspace" class="workspace"></main>
-
-      <!-- Clean Public Footer (Zero Certificate / Legal ID / Admin Links) -->
-      <footer class="footer">
-        <div class="footer-inner">
-          <div>
-            <div class="font-bold text-navy" id="ftr-school"></div>
-            <div class="text-2 mt-1" id="ftr-op"></div>
-            <div class="text-3 mt-1" id="ftr-addr"></div>
-          </div>
-          <div>
-            <div class="font-bold text-navy" id="ftr-contact-h"></div>
-            <div class="mt-1 flex flex-col gap-1 tabular" id="ftr-contact-list"></div>
-          </div>
-          <div>
-            <div class="font-bold text-navy" id="ftr-quick-h"></div>
-            <div class="mt-1 flex flex-col gap-1" style="align-items:flex-start;" id="ftr-quick-links"></div>
-          </div>
-        </div>
-        <div style="max-width:1120px;margin:16px auto 0;padding-top:12px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-3);">
-          <span id="ftr-copy"></span>
-          <a id="ftr-web" href="https://gsssdhankoli.github.io" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;"></a>
-        </div>
-      </footer>
+      <h2 class="welcome-title" id="w-title"></h2>
+      <p class="welcome-text" id="w-text"></p>
+      <button class="welcome-cta" id="w-cta" onclick="enterLandingPage()"></button>
     </div>
   </div>
 
-  <!-- Mobile Bottom Navigation (5 Student Items Only) -->
-  <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile Navigation"></nav>
-
-  <!-- Floating Help Chat Button -->
-  <button class="fab-chat" id="fab-chat" onclick="openChatModal()" aria-label="Helpdesk Chat"></button>
-
-  <!-- Reusable Modal -->
-  <div id="modal-overlay" class="modal-overlay hidden" onclick="if(event.target===this) closeModal()">
-    <div id="modal-box" class="modal-box"></div>
+  <!-- QR Code Modal -->
+  <div id="qr-overlay" class="overlay hidden" onclick="if(event.target===this) closeQrModal()">
+    <div class="qr-card">
+      <h3 id="qr-title" style="margin:0;font-size:17px;font-weight:800;color:#0f172a;"></h3>
+      <p id="qr-sub" style="margin:4px 0 0;font-size:12px;color:#64748b;"></p>
+      <div class="qr-frame">
+        <img id="qr-img" alt="QR Code" />
+      </div>
+      <div class="qr-actions">
+        <button class="qr-btn qr-btn-primary" id="qr-copy-btn" onclick="copyCurrentUrl()"></button>
+        <button class="qr-btn qr-btn-soft" id="qr-close-btn" onclick="closeQrModal()"></button>
+      </div>
+    </div>
   </div>
 
+  <!-- Main Mobile-First Single-Column Page -->
+  <main class="page-wrap">
+    <!-- Top Header: Language Switcher + Pulsing Notification Bell -->
+    <header class="top-bar">
+      <div class="lang-pill" role="group" aria-label="Language">
+        <button id="btn-hi" class="lang-btn active" onclick="setLang('hi')">हिंदी</button>
+        <button id="btn-en" class="lang-btn" onclick="setLang('en')">English</button>
+      </div>
+      <button class="bell-btn" onclick="replayNotification()" aria-label="Show Notification">
+        <span class="bell-dot"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+    </header>
+
+    <!-- School Hero Card -->
+    <section class="glass-card hero">
+      <div class="logo-ring">
+        <div class="logo-inner">
+          <img src="https://gsssdhankoli.github.io/Logo.png/logo.png" alt="Gurukul School Logo"
+               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <svg class="hidden" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+      </div>
+
+      <span class="official-tag" id="official-tag"></span>
+      <h1 class="hero-title" id="hero-title"></h1>
+      <p class="hero-school" id="hero-school"></p>
+      <p class="hero-sub" id="hero-sub"></p>
+
+      <!-- 4 Key Feature Pills -->
+      <div class="feature-strip" id="feature-strip"></div>
+    </section>
+
+    <!-- Store Buttons Card -->
+    <section class="glass-card">
+      <div class="sec-head">
+        <h2 class="sec-title" id="stores-heading"></h2>
+        <span class="ver-chip" id="app-ver-chip"></span>
+      </div>
+      <div class="store-list" id="store-list"></div>
+    </section>
+
+    <!-- Bottom Utility Bar: WhatsApp Share & QR Code -->
+    <section class="glass-card" style="padding: 14px;">
+      <div class="util-grid">
+        <button class="util-btn util-wa" onclick="shareOnWhatsApp()" id="wa-btn"></button>
+        <button class="util-btn util-qr" onclick="openQrModal()" id="qr-btn"></button>
+      </div>
+    </section>
+
+    <!-- Clean School Footer -->
+    <footer class="glass-card footer-card">
+      <div class="footer-school" id="ftr-school"></div>
+      <div class="footer-addr" id="ftr-addr"></div>
+      <div class="call-row" id="call-row"></div>
+    </footer>
+  </main>
+
   <script>
-    const STORAGE_KEY = 'gurukul_hub_v4';
-    const SESSION_FLAG = 'gurukul_office_session_active';
+    /* =========================================================================
+       EASY-TO-EDIT CONFIGURATION (Yahan sirf link paste karein, coding na chhuyein)
+       ========================================================================= */
+    const APP_CONFIG = {
+      // Future mein jab Play Store live ho, yahan link dalein -> button apne aap sabse upar dikh jayega!
+      playStoreUrl: "",
 
-    // Bootstrap code obfuscated via char-codes (never written as readable literal text)
-    const _BC = [103, 117, 114, 117, 107, 117, 108, 50, 48, 50, 54];
+      // Phone Brand App Store Links
+      indusUrl: "https://www.indusappstore.com/",
+      oppoUrl: "",
+      vivoUrl: "",
+      samsungUrl: "",
+      xiaomiUrl: "",
 
-    // -------------------------------------------------------
-    // Crisp Lucide-style Inline SVG Icons
-    // -------------------------------------------------------
-    function ico(name, size = 18, color = 'currentColor') {
-      const map = {
-        apps: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
-        download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
-        grad: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
-        shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
-        shieldAlert: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
-        help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
-        chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-        phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>',
-        share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
-        qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7h-3"/><path d="M14 20h3"/>',
-        search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
-        menu: '<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',
-        x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
-        ext: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
-        copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
-        check: '<polyline points="20 6 9 17 4 12"/>',
-        smartphone: '<rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
-        bus: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 11h18"/><path d="M7 18v2"/><path d="M17 18v2"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/>',
-        file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
-        video: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
-        bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
-        edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
-        arrowLeft: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
-        chevronDown: '<polyline points="6 9 12 15 18 9"/>',
-        lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-        trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>'
-      };
-      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">${map[name] || map.apps}</svg>`;
-    }
+      // Last Special Button: Kisi aur launching page ya direct .apk download ka link
+      otherPhonesUrl: "",
+      directApkUrl: "",
 
-    function storeEmblem(id) {
-      const m = {
-        playstore: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3.6 2.4C3.2 2.8 3 3.4 3 4.2V19.8C3 20.6 3.2 21.2 3.6 21.6L12.9 12.2L3.6 2.4Z" fill="#0EA5E9"/><path d="M16 15.6L12.9 12.2L16 8.8L19.7 10.9C20.7 11.5 20.7 12.5 19.7 13.1L16 15.6Z" fill="#F59E0B"/><path d="M16 15.6L12.9 12.2L3.6 21.6C3.9 22 4.5 22 5.2 21.6L16 15.6Z" fill="#EF4444"/><path d="M16 8.8L5.2 2.8C4.5 2.4 3.9 2.4 3.6 2.8L12.9 12.2L16 8.8Z" fill="#10B981"/></svg>`,
-        vivo: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l8 13 8-13"/></svg>`,
-        oppo: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.2"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="12" cy="12" r="2.2"/></svg>`,
-        samsung: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F2942" stroke-width="2.1"><rect x="3" y="5" width="18" height="14" rx="7"/><path d="M9 12h6"/></svg>`,
-        indus: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F2942" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
-        xiaomi: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16V9h5a2 2 0 0 1 2 2v5"/><line x1="11.5" y1="12" x2="11.5" y2="16"/><line x1="17.5" y1="9" x2="17.5" y2="16"/></svg>`
-      };
-      return m[id] || ico('download', 22, '#0F2942');
-    }
+      // App Version & Helpline Numbers
+      appVersion: "v10.0",
+      helpline1: "9772564359",
+      helpline2: "9887071127",
 
-    // -------------------------------------------------------
-    // Default Public-Only State (ZERO Legal IDs / Secrets)
-    // -------------------------------------------------------
-    const DEFAULT_STATE = {
-      lang: 'en',
-      passcodeHash: '',
-      notice: {
-        enabled: false,
-        tone: 'blue', // blue | amber | red
-        textEn: 'Welcome to the official Gurukul Online App Hub. Download only from this verified school page.',
-        textHi: 'आधिकारिक गुरुकुल ऑनलाइन ऐप हब में आपका स्वागत है। कृपया केवल इसी सत्यापित विद्यालय पृष्ठ से ऐप डाउनलोड करें।'
-      },
-      school: {
-        nameEn: 'Gurukul Senior Secondary School, Dhankoli',
-        nameHi: 'गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली',
-        shortEn: 'Gurukul Sr. Sec. School',
-        shortHi: 'गुरुकुल सी. से. स्कूल',
-        locEn: 'Dhankoli, Rajasthan',
-        locHi: 'धनकोली, राजस्थान',
-        operatorEn: 'Gurukul Shiksha Samiti Dhankoli',
-        operatorHi: 'गुरुकुल शिक्षा समिति, धनकोली',
-        addressEn: 'Dhankoli, Didwana-Kuchaman, Rajasthan 341516, India',
-        addressHi: 'धनकोली, डीडवाना-कुचामन, राजस्थान 341516, भारत',
-        phone1: '+91-9772564359',
-        phone2: '+91-9887071127',
-        email: 'gurukulseniorsecondaryschooldh@gmail.com',
-        website: 'https://gsssdhankoli.github.io',
-        logoUrl: 'https://gsssdhankoli.github.io/Logo.png/logo.png',
-        safetyDeskEn: 'Student Safety & Help Desk',
-        safetyDeskHi: 'छात्र सुरक्षा एवं सहायता केंद्र'
-      },
-      app: {
-        nameEn: 'Gurukul School Dhankoli',
-        nameHi: 'गुरुकुल स्कूल धनकोली',
-        version: '10.0',
-        size: '~3.0 MB',
-        minAndroid: 'Android 6.0+',
-        apkUrl: '',
-        externalLaunchUrl: '',
-        useExternalPage: false,
-        sha256: '',
-        whatsNewEn: 'Official release with Student Portal, Digital Results, Online Tests, Live Classes, Live Bus Tracking, and School Notices.',
-        whatsNewHi: 'आधिकारिक संस्करण: छात्र पोर्टल, डिजिटल परिणाम, ऑनलाइन परीक्षा, लाइव कक्षाएं, लाइव बस ट्रैकिंग और विद्यालय सूचनाएं।'
-      },
-      stores: [
-        { id: 'playstore', name: 'Google Play Store', status: 'available', visible: true, url: '', descEn: 'Recommended for all Android smartphones.', descHi: 'सभी एंड्रॉइड फ़ोन के लिए अनुशंसित।' },
-        { id: 'indus', name: 'Indus Appstore (PhonePe)', status: 'available', visible: true, url: 'https://www.indusappstore.com/', descEn: 'Available for Android phones across India.', descHi: 'भारत में सभी एंड्रॉइड फ़ोन के लिए उपलब्ध।' },
-        { id: 'vivo', name: 'Vivo V-Appstore', status: 'review', visible: true, url: '', descEn: 'For Vivo and iQOO smartphones.', descHi: 'वीवो और आईक्यू स्मार्टफ़ोन के लिए।' },
-        { id: 'oppo', name: 'OPPO / Realme / OnePlus', status: 'review', visible: true, url: '', descEn: 'For OPPO, Realme, and OnePlus phones.', descHi: 'ओप्पो, रियलमी और वनप्लस फ़ोन के लिए।' },
-        { id: 'samsung', name: 'Samsung Galaxy Store', status: 'soon', visible: true, url: '', descEn: 'For Samsung Galaxy smartphones.', descHi: 'सैमसंग गैलेक्सी स्मार्टफ़ोन के लिए।' },
-        { id: 'xiaomi', name: 'Xiaomi GetApps', status: 'hidden', visible: false, url: '', descEn: 'For Xiaomi, Redmi, and POCO phones.', descHi: 'शाओमी, रेडमी और पोको फ़ोन के लिए।' }
-      ],
-      studentLinks: [
-        { id: 'sl1', icon: 'grad', enabled: true, titleEn: 'Student Portal', titleHi: 'छात्र पोर्टल', descEn: 'View student profile, attendance, and school records.', descHi: 'छात्र प्रोफ़ाइल, उपस्थिति और विद्यालय रिकॉर्ड देखें।', url: 'https://gsssdhankoli.github.io' },
-        { id: 'sl2', icon: 'file', enabled: true, titleEn: 'Digital Results & Marksheets', titleHi: 'डिजिटल परिणाम एवं अंकतालिका', descEn: 'Check exam results and download report cards.', descHi: 'परीक्षा परिणाम देखें और अंकतालिका डाउनलोड करें।', url: 'https://gsssdhankoli.github.io' },
-        { id: 'sl3', icon: 'edit', enabled: true, titleEn: 'Online Tests (CBT)', titleHi: 'ऑनलाइन परीक्षा (CBT)', descEn: 'Practice daily tests and mock examinations.', descHi: 'दैनिक अभ्यास परीक्षा और मॉक टेस्ट दें।', url: 'https://gsssdhankoli.github.io' },
-        { id: 'sl4', icon: 'video', enabled: true, titleEn: 'Live & Recorded Classes', titleHi: 'लाइव और रिकॉर्डेड कक्षाएं', descEn: 'Attend online classes and revision sessions anytime.', descHi: 'किसी भी समय ऑनलाइन और रिवीजन कक्षाएं देखें।', url: 'https://gsssdhankoli.github.io' },
-        { id: 'sl5', icon: 'bus', enabled: true, titleEn: 'Live Bus Tracking', titleHi: 'लाइव बस ट्रैकिंग', descEn: 'Track school bus location for student safety.', descHi: 'छात्र सुरक्षा के लिए स्कूल बस की लोकेशन देखें।', url: '' },
-        { id: 'sl6', icon: 'bell', enabled: true, titleEn: 'School Notices & Circulars', titleHi: 'विद्यालय सूचनाएं एवं परिपत्र', descEn: 'Stay updated on exams, holidays, and events.', descHi: 'परीक्षा, अवकाश और आयोजनों की तुरंत सूचना पाएं।', url: 'https://gsssdhankoli.github.io' }
-      ],
-      faqs: [
-        { id: 'fq1', qEn: 'Which download button should I use for my phone?', qHi: 'मुझे अपने फ़ोन के लिए कौन सा डाउनलोड बटन उपयोग करना चाहिए?', aEn: 'Our page highlights the best option for your phone automatically. If your brand store is under review or unavailable, please use the Direct APK option at the bottom of the App Hub.', aHi: 'यह पृष्ठ आपके फ़ोन के लिए सर्वोत्तम विकल्प स्वयं दिखाता है। यदि आपके फ़ोन का स्टोर समीक्षाधीन या अनुपलब्ध है, तो नीचे दिए गए डायरेक्ट APK विकल्प का उपयोग करें।' },
-        { id: 'fq2', qEn: 'How do I install the Direct APK safely?', qHi: 'मैं डायरेक्ट APK को सुरक्षित रूप से कैसे इंस्टॉल करूं?', aEn: 'Tap Download APK, open the downloaded file, allow installation from your browser once when prompted, and log in using your Student ID.', aHi: 'APK डाउनलोड करें बटन दबाएं, फ़ाइल खोलें, अनुमति मांगने पर केवल एक बार ब्राउज़र इंस्टॉल की अनुमति दें और अपनी छात्र आईडी से लॉगिन करें।' },
-        { id: 'fq3', qEn: 'How do I get my Student ID and password?', qHi: 'मुझे अपनी छात्र आईडी और पासवर्ड कैसे मिलेंगे?', aEn: 'Contact the school office during working hours or call our official school helpline. Never share your password or OTP with anyone.', aHi: 'कार्य समय में विद्यालय कार्यालय से संपर्क करें या आधिकारिक हेल्पलाइन पर कॉल करें। अपना पासवर्ड या ओटीपी किसी से साझा न करें।' },
-        { id: 'fq4', qEn: 'Is my anonymous safety report kept private?', qHi: 'क्या मेरी अनाम सुरक्षा रिपोर्ट गोपनीय रखी जाती है?', aEn: 'Yes. Turning on Anonymous Mode hides your name, class, and phone number. You can check the school reply anytime using only your private Ticket ID.', aHi: 'हाँ। अनाम मोड चालू करने पर आपका नाम, कक्षा और फ़ोन नंबर छिप जाते हैं। आप केवल अपनी टिकट आईडी से विद्यालय का उत्तर देख सकते हैं।' }
-      ],
-      reports: [],
-      gatePasses: [],
-      chats: [
-        { id: 'c1', sender: 'school', text: 'Welcome to Gurukul School Helpdesk. Ask about app installation, login help, bus tracking, or student safety.', time: '09:00' }
-      ],
-      analytics: {
-        visits: 1,
-        storeClicks: { playstore: 0, indus: 0, vivo: 0, oppo: 0, samsung: 0, xiaomi: 0 },
-        apkClicks: 0
-      }
+      // In-Page Welcome Notification Messages
+      notificationHi: "आधिकारिक स्कूल ऐप अब लाइव है! लाइव क्लास, रिजल्ट और ऑनलाइन टेस्ट के लिए अभी डाउनलोड करें।",
+      notificationEn: "Official School App is live! Download now for Live Classes, Digital Results, and Online Tests."
     };
 
-    // -------------------------------------------------------
-    // Strict Bilingual Dictionary (100% Pure EN & Pure HI)
-    // -------------------------------------------------------
-    const COPY = {
-      en: {
-        navApps: 'App Hub', navApk: 'Direct APK', navStudent: 'Student Corner', navSafety: 'Safety Center', navHelp: 'Help',
-        navMainGroup: 'Menu', emergencyBtn: 'Emergency Helplines', share: 'Share / QR',
-        heroTitle: 'Gurukul Online App', heroTag: 'Official school app for students and parents — safe, free, and easy to install on every Android phone.',
-        searchPh: 'Search stores, student services, or help...',
-        detectedTitle: 'Detected Phone', bestOpt: 'Recommended Option', otherPhone: 'Checking for another phone?',
-        autoDetect: 'My Current Phone',
-        playBadge: 'Official on Google Play', playBtn: 'Get on Google Play',
-        storesHead: 'Official Phone App Stores', storesSub: 'Choose the store that matches your smartphone.',
-        statusAvailable: 'Available', statusReview: 'Under Review', statusSoon: 'Coming Soon', statusHidden: 'Unavailable',
-        openStore: 'Open Store', downloadNow: 'Download',
-        fallbackTitle: 'Other Android Phones / Direct APK',
-        fallbackSub: 'Works on Motorola, Google Pixel, Nothing, Nokia, Xiaomi, Redmi, and all Android smartphones.',
-        fallbackBtn: 'Open Direct APK Page', fallbackExtBtn: 'Open Launching Page',
-        backAll: 'Back to All Phones',
-        apkFree: 'Free', apkSafe: 'Safe & Official', apkAudience: 'For Students & Parents',
-        downloadApk: 'Download APK', insideApp: 'Inside the App', whatsNew: "What's New",
-        installHead: 'Simple 3-Step Install Guide',
-        step1T: '1. Download APK', step1D: 'Tap the green Download APK button and wait for the file to finish.',
-        step2T: '2. Allow Browser Install', step2D: 'Open the file and tap Allow when your phone asks permission once.',
-        step3T: '3. Open & Login', step3D: 'Open Gurukul School Dhankoli and sign in with your Student ID.',
-        aboutSafeT: 'About this App & Safety',
-        aboutSafeD: 'Official free educational app for Gurukul Senior Secondary School, Dhankoli. Contains zero advertisements and requires Android 6.0 or higher. Always download only from this verified school hub.',
-        verifyTitle: 'File Verification (Optional)',
-        apkPendingTitle: 'Direct APK Coming Shortly',
-        apkPendingMsg: 'The school office will upload the direct download link here shortly. Please check back soon or call the school helpline for assistance.',
-        studentHead: 'Student Corner', studentSub: 'Quick access to official school learning and information portals.',
-        openService: 'Open', inAppOnly: 'Available in App',
-        safetyHead: 'School & Student Safety Center', safetySub: 'Emergency helplines, private reporting, bus safety, and online safety guidance.',
-        helplinesHead: '1-Tap Emergency Helplines',
-        reportHead: 'Private Help & Anonymous Reporting',
-        reportSub: 'Report bullying, transport concerns, campus safety issues, or share suggestions privately.',
-        anonToggle: 'Anonymous Mode (hide name, class & phone)',
-        catLbl: 'Category', nameLbl: 'Student / Parent Name', classLbl: 'Class', phoneLbl: 'Phone Number', msgLbl: 'Details',
-        submitReport: 'Submit Privately',
-        trackHead: 'Track My Ticket', trackPh: 'Enter Ticket ID (e.g. GRK-1234)', trackBtn: 'Check Status',
-        transportHead: 'Safe Transport & Gate Pass',
-        busChecks: ['Verified school bus driver & attendant', 'Safe boarding and drop-off discipline', 'First-aid kit on board', 'Emergency helpline contact displayed inside bus'],
-        gpHead: 'Guardian Pickup / Gate Pass Request', gpStudent: 'Student Name', gpGuardian: 'Guardian Name', gpTime: 'Pickup Date & Time', gpReason: 'Reason', gpSubmit: 'Request Gate Pass',
-        respHead: 'Emergency Response Steps',
-        privacyHead: 'Student Privacy & Online Safety Promise',
-        privacyPoints: [
-          'Keep your Student ID and password private — never share them with friends or strangers.',
-          'The school will never ask for your OTP, UPI PIN, or bank password over phone or message.',
-          'Download Gurukul Online App only from this official school page or listed official app stores.',
-          'Student details are used solely for education, attendance, exams, and school communication.'
-        ],
-        helpHead: 'Help, Install Guide & Support Chat', faqHead: 'Frequently Asked Questions',
-        chatHead: 'School Helpdesk Chat', chatPh: 'Type your question (install, login, bus, safety)...', send: 'Send',
-        shareTitle: 'Share Gurukul Online App Hub', copyLink: 'Copy Link', waShare: 'Share on WhatsApp', dlPoster: 'Download School QR Poster (PNG)',
-        contactHead: 'Contact School', linksHead: 'Quick Links', copyOk: 'Link copied!', savedOk: 'Saved successfully.',
-        close: 'Close', cancel: 'Cancel', authTitle: 'Authorized Access', authPassPh: 'Enter Passcode', authSubmit: 'Continue', authWrong: 'Incorrect passcode.',
-        lockExit: 'Lock & Exit', noMatch: 'No matching items found.'
-      },
+    /* =========================================================================
+       BILINGUAL TEXT DICTIONARY (Pure Devanagari Hindi & Pure English)
+       ========================================================================= */
+    const TEXT = {
       hi: {
-        navApps: 'ऐप हब', navApk: 'डायरेक्ट APK', navStudent: 'छात्र कॉर्नर', navSafety: 'सुरक्षा केंद्र', navHelp: 'सहायता',
-        navMainGroup: 'मेनू', emergencyBtn: 'आपातकालीन हेल्पलाइन', share: 'शेयर / QR',
-        heroTitle: 'गुरुकुल ऑनलाइन ऐप', heroTag: 'छात्रों और अभिभावकों के लिए आधिकारिक विद्यालय ऐप — सुरक्षित, निःशुल्क और प्रत्येक एंड्रॉइड फ़ोन के लिए सरल।',
-        searchPh: 'ऐप स्टोर, छात्र सेवाएं या सहायता खोजें...',
-        detectedTitle: 'पहचाना गया फ़ोन', bestOpt: 'अनुशंसित विकल्प', otherPhone: 'किसी अन्य फ़ोन के लिए देख रहे हैं?',
-        autoDetect: 'मेरा वर्तमान फ़ोन',
-        playBadge: 'गूगल प्ले स्टोर पर उपलब्ध', playBtn: 'गूगल प्ले पर पाएं',
-        storesHead: 'आधिकारिक फ़ोन ऐप स्टोर', storesSub: 'अपने स्मार्टफ़ोन से मेल खाने वाला स्टोर चुनें।',
-        statusAvailable: 'उपलब्ध', statusReview: 'समीक्षाधीन', statusSoon: 'शीघ्र उपलब्ध', statusHidden: 'अनुपलब्ध',
-        openStore: 'स्टोर खोलें', downloadNow: 'डाउनलोड',
-        fallbackTitle: 'अन्य एंड्रॉइड फ़ोन / डायरेक्ट APK',
-        fallbackSub: 'मोटोरोला, गूगल पिक्सल, नथिंग, नोकिया, शाओमी, रेडमी और सभी एंड्रॉइड स्मार्टफ़ोन पर चलता है।',
-        fallbackBtn: 'डायरेक्ट APK पृष्ठ खोलें', fallbackExtBtn: 'लॉन्चिंग पृष्ठ खोलें',
-        backAll: 'सभी फ़ोन विकल्पों पर जाएं',
-        apkFree: 'निःशुल्क', apkSafe: 'सुरक्षित एवं आधिकारिक', apkAudience: 'छात्रों व अभिभावकों हेतु',
-        downloadApk: 'APK डाउनलोड करें', insideApp: 'ऐप में सुविधाएं', whatsNew: 'नया क्या है',
-        installHead: 'सरल 3-चरणीय इंस्टॉल गाइड',
-        step1T: '1. APK डाउनलोड करें', step1D: 'हरे रंग का APK डाउनलोड बटन दबाएं और फ़ाइल पूरी होने दें।',
-        step2T: '2. ब्राउज़र अनुमति दें', step2D: 'फ़ाइल खोलें और अनुमति मांगने पर एक बार अनुमति दें।',
-        step3T: '3. खोलें और लॉगिन करें', step3D: 'गुरुकुल स्कूल धनकोली ऐप खोलें और छात्र आईडी से लॉगिन करें।',
-        aboutSafeT: 'इस ऐप और सुरक्षा के बारे में',
-        aboutSafeD: 'गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली का आधिकारिक निःशुल्क शैक्षिक ऐप। इसमें कोई विज्ञापन नहीं है और Android 6.0 या अधिक पर चलता है। हमेशा इसी आधिकारिक पृष्ठ से डाउनलोड करें।',
-        verifyTitle: 'फ़ाइल सत्यापन (वैकल्पिक)',
-        apkPendingTitle: 'डायरेक्ट APK शीघ्र उपलब्ध होगा',
-        apkPendingMsg: 'विद्यालय कार्यालय द्वारा शीघ्र ही यहाँ सीधा डाउनलोड लिंक जोड़ा जाएगा। कृपया कुछ समय बाद पुनः जांचें या हेल्पलाइन पर कॉल करें।',
-        studentHead: 'छात्र कॉर्नर', studentSub: 'विद्यालय की आधिकारिक शिक्षा और सूचना सेवाओं तक त्वरित पहुंच।',
-        openService: 'खोलें', inAppOnly: 'ऐप में उपलब्ध',
-        safetyHead: 'विद्यालय एवं छात्र सुरक्षा केंद्र', safetySub: 'आपातकालीन हेल्पलाइन, गोपनीय शिकायत, बस सुरक्षा और ऑनलाइन सुरक्षा मार्गदर्शन।',
-        helplinesHead: '1-टैप आपातकालीन हेल्पलाइन',
-        reportHead: 'गोपनीय सहायता एवं अनाम शिकायत',
-        reportSub: 'बदमाशी, बस संबंधी चिंता, परिसर सुरक्षा समस्या या सुझाव गोपनीय रूप से दर्ज करें।',
-        anonToggle: 'अनाम मोड (नाम, कक्षा और फ़ोन छिपाएं)',
-        catLbl: 'श्रेणी', nameLbl: 'छात्र / अभिभावक का नाम', classLbl: 'कक्षा', phoneLbl: 'फ़ोन नंबर', msgLbl: 'विवरण',
-        submitReport: 'गोपनीय रूप से दर्ज करें',
-        trackHead: 'मेरी टिकट स्थिति जांचें', trackPh: 'टिकट आईडी दर्ज करें (जैसे GRK-1234)', trackBtn: 'स्थिति देखें',
-        transportHead: 'सुरक्षित परिवहन एवं गेट पास',
-        busChecks: ['सत्यापित स्कूल बस चालक एवं सहायक', 'सुरक्षित चढ़ने और उतरने का अनुशासन', 'बस में प्राथमिक चिकित्सा किट उपलब्ध', 'बस के भीतर आपातकालीन संपर्क प्रदर्शित'],
-        gpHead: 'अभिभावक पिकअप / गेट पास अनुरोध', gpStudent: 'छात्र का नाम', gpGuardian: 'अभिभावक का नाम', gpTime: 'पिकअप दिनांक व समय', gpReason: 'कारण', gpSubmit: 'गेट पास अनुरोध भेजें',
-        respHead: 'आपातकालीन प्रतिक्रिया चरण',
-        privacyHead: 'छात्र गोपनीयता एवं ऑनलाइन सुरक्षा वचन',
-        privacyPoints: [
-          'अपनी छात्र आईडी और पासवर्ड गोपनीय रखें — किसी मित्र या अजनबी के साथ साझा न करें।',
-          'विद्यालय कभी भी फ़ोन या संदेश द्वारा ओटीपी, यूपीआई पिन या बैंक पासवर्ड नहीं मांगता।',
-          'गुरुकुल ऑनलाइन ऐप केवल इसी आधिकारिक पृष्ठ या सूचीबद्ध ऐप स्टोर से ही डाउनलोड करें।',
-          'छात्र विवरण का उपयोग केवल शिक्षा, उपस्थिति, परीक्षा और विद्यालय संवाद के लिए होता है।'
-        ],
-        helpHead: 'सहायता, इंस्टॉल गाइड और सहायता चैट', faqHead: 'अक्सर पूछे जाने वाले प्रश्न',
-        chatHead: 'विद्यालय सहायता चैट', chatPh: 'अपना प्रश्न लिखें (इंस्टॉल, लॉगिन, बस, सुरक्षा)...', send: 'भेजें',
-        shareTitle: 'गुरुकुल ऑनलाइन ऐप हब साझा करें', copyLink: 'लिंक कॉपी करें', waShare: 'व्हाट्सएप पर साझा करें', dlPoster: 'विद्यालय QR पोस्टर डाउनलोड करें (PNG)',
-        contactHead: 'विद्यालय संपर्क', linksHead: 'त्वरित लिंक', copyOk: 'लिंक कॉपी हो गया!', savedOk: 'सफलतापूर्वक सहेजा गया।',
-        close: 'बंद करें', cancel: 'रद्द करें', authTitle: 'अधिकृत लॉगिन', authPassPh: 'पासकोड दर्ज करें', authSubmit: 'आगे बढ़ें', authWrong: 'गलत पासकोड।',
-        lockExit: 'लॉक कर बाहर निकलें', noMatch: 'कोई मिलान नहीं मिला।'
+        welcomeTitle: "गुरुकुल ऑनलाइन ऐप में आपका हार्दिक स्वागत है!",
+        welcomeText: "अपना मोबाइल ब्रांड चुनें और 1 क्लिक में आधिकारिक स्कूल ऐप डाउनलोड करें।",
+        welcomeCta: "शुरू करें",
+        officialTag: "सत्यापित आधिकारिक स्कूल ऐप",
+        heroTitle: "गुरुकुल ऑनलाइन ऐप",
+        heroSchool: "गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली",
+        heroSub: "छात्रों और अभिभावकों के लिए सुरक्षित, निःशुल्क और सरल मोबाइल ऐप।",
+        features: ["लाइव क्लास", "ऑनलाइन टेस्ट", "डिजिटल रिजल्ट", "बस ट्रैकिंग"],
+        storesHeading: "अपना फ़ोन ब्रांड चुनें",
+        bestForPhone: "आपके फोन के लिए सही",
+        livePlay: "PLAY STORE पर लाइव",
+        liveNow: "लाइव",
+        comingSoon: "जल्द आ रहा है",
+        playName: "Google Play Store",
+        playSub: "सभी एंड्रॉइड फ़ोन के लिए सर्वोत्तम",
+        indusName: "Indus Appstore",
+        indusSub: "सभी एंड्रॉइड फ़ोन • सुरक्षित व तेज़ (PhonePe)",
+        oppoName: "OPPO / Realme / OnePlus",
+        oppoSub: "आधिकारिक OPPO App Market",
+        vivoName: "Vivo / iQOO",
+        vivoSub: "आधिकारिक V-Appstore",
+        samsungName: "Samsung Galaxy",
+        samsungSub: "आधिकारिक Galaxy Store",
+        xiaomiName: "Xiaomi / Redmi / POCO",
+        xiaomiSub: "GetApps / डायरेक्ट इंस्टॉल",
+        otherName: "अन्य फोन व डायरेक्ट APK डाउनलोड",
+        otherSub: "डायरेक्ट डाउनलोड पेज खोलें",
+        waBtn: "WhatsApp शेयर",
+        qrBtn: "QR कोड दिखाएं",
+        ftrSchool: "गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली",
+        ftrAddr: "धनकोली, पिन 341516, डीडवाना-कुचामन, राजस्थान",
+        justNow: "अभी",
+        underReviewMsg: "यह स्टोर अभी समीक्षाधीन है। कृपया तुरंत डाउनलोड करने के लिए Indus Appstore या डायरेक्ट APK बटन का उपयोग करें।",
+        otherMissingMsg: "डायरेक्ट डाउनलोड लिंक जल्द ही जोड़ा जाएगा। (एडमिन कृपया APP_CONFIG में लिंक जोड़ें।)",
+        qrTitle: "स्कैन करें और ऐप डाउनलोड करें",
+        qrSub: "इस QR कोड को किसी भी फ़ोन के कैमरे से स्कैन करें",
+        copyLink: "पेज लिंक कॉपी करें",
+        copied: "लिंक कॉपी हो गया!",
+        close: "बंद करें",
+        waShareText: "गुरुकुल सीनियर सेकेंडरी स्कूल, धनकोली का आधिकारिक ऐप डाउनलोड करें:"
+      },
+      en: {
+        welcomeTitle: "Welcome to Gurukul Online App!",
+        welcomeText: "Choose your phone brand and download the official school app in 1 click.",
+        welcomeCta: "Continue",
+        officialTag: "Verified Official School App",
+        heroTitle: "Gurukul Online App",
+        heroSchool: "Gurukul Senior Secondary School, Dhankoli",
+        heroSub: "Safe, free, and easy-to-use official mobile app for students and parents.",
+        features: ["Live Classes", "Online Tests", "Digital Results", "Bus Tracking"],
+        storesHeading: "Choose Your Phone Brand",
+        bestForPhone: "Best for Your Phone",
+        livePlay: "LIVE ON PLAY STORE",
+        liveNow: "LIVE",
+        comingSoon: "Coming Soon",
+        playName: "Google Play Store",
+        playSub: "Recommended for all Android phones",
+        indusName: "Indus Appstore",
+        indusSub: "All Android Phones • Safe & Fast (PhonePe)",
+        oppoName: "OPPO / Realme / OnePlus",
+        oppoSub: "Official OPPO App Market",
+        vivoName: "Vivo / iQOO",
+        vivoSub: "Official V-Appstore",
+        samsungName: "Samsung Galaxy",
+        samsungSub: "Official Galaxy Store",
+        xiaomiName: "Xiaomi / Redmi / POCO",
+        xiaomiSub: "GetApps / Direct Install",
+        otherName: "Other Android Phones & Direct APK",
+        otherSub: "Open Direct Download Page (Play Store Style)",
+        waBtn: "WhatsApp Share",
+        qrBtn: "Show QR Code",
+        ftrSchool: "Gurukul Senior Secondary School, Dhankoli",
+        ftrAddr: "Dhankoli, Pin 341516, Didwana-Kuchaman, Rajasthan",
+        justNow: "Just now",
+        underReviewMsg: "This store is currently under review. Please use Indus Appstore or the Direct APK button for instant download.",
+        otherMissingMsg: "Direct download link will be available shortly. (Paste link in APP_CONFIG.)",
+        qrTitle: "Scan to Download App",
+        qrSub: "Scan this QR code with any smartphone camera",
+        copyLink: "Copy Page Link",
+        copied: "Link copied!",
+        close: "Close",
+        waShareText: "Download the official Gurukul Senior Secondary School, Dhankoli App:"
       }
     };
 
-    // -------------------------------------------------------
-    // State, Crypto & Sanitization Utilities
-    // -------------------------------------------------------
-    let state = loadState();
-    let currentView = 'apps'; // apps | apk | student | safety | help | admin
-    let adminTab = 'stores';
-    let simPhone = 'auto';
-    let searchQuery = '';
-    let isAdminAuth = sessionStorage.getItem(SESSION_FLAG) === '1';
-    let logoTapTimes = [];
+    let currentLang = localStorage.getItem("gurukul_landing_lang") || "hi";
+    let notifTimer = null;
 
-    function loadState() {
+    /* Safe Haptic Vibration Helper */
+    function vibratePhone(pattern) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(DEFAULT_STATE),
-          ...parsed,
-          notice: { ...DEFAULT_STATE.notice, ...(parsed.notice || {}) },
-          school: { ...DEFAULT_STATE.school, ...(parsed.school || {}) },
-          app: { ...DEFAULT_STATE.app, ...(parsed.app || {}) },
-          analytics: {
-            visits: parsed.analytics?.visits ?? 1,
-            apkClicks: parsed.analytics?.apkClicks ?? 0,
-            storeClicks: { ...DEFAULT_STATE.analytics.storeClicks, ...(parsed.analytics?.storeClicks || {}) }
-          }
-        };
-      } catch {
-        return structuredClone(DEFAULT_STATE);
+        if (navigator && typeof navigator.vibrate === "function") {
+          navigator.vibrate(pattern);
+        }
+      } catch (e) {}
+    }
+
+    /* Lightweight Automatic Device Brand Detection */
+    function detectBrand() {
+      const ua = (navigator.userAgent || "").toLowerCase();
+      if (/vivo|iqoo/.test(ua)) return "vivo";
+      if (/oppo|realme|oneplus|cph|rmx/.test(ua)) return "oppo";
+      if (/samsung|sm-/.test(ua)) return "samsung";
+      if (/xiaomi|redmi|poco|\bmi\s/.test(ua)) return "xiaomi";
+      return "indus";
+    }
+
+    /* Custom Crisp Inline Brand SVG Icons */
+    function getBrandSvg(id) {
+      const icons = {
+        play: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.4c-.4.4-.6 1-.6 1.8v15.6c0 .8.2 1.4.6 1.8l9.5-9.6L3.6 2.4zm12.7 13.3-2.5-2.6 2.5-2.6 3.5 2c1 .6 1 1.6 0 2.2l-3.5 1zm-1.1 1.1-2.5-2.5-8.4 8.4c.5.2 1.1.1 1.8-.3l9.1-5.6zm0-9.6L6.1 1.6c-.7-.4-1.3-.5-1.8-.3l8.4 8.4 2.5-2.5z"/></svg>',
+        indus: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+        oppo: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="12" cy="12" r="2.2"/></svg>',
+        vivo: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l8 13 8-13"/></svg>',
+        samsung: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="7"/><path d="M8.5 12h7"/></svg>',
+        xiaomi: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16V9h5a2 2 0 0 1 2 2v5"/><line x1="11.5" y1="12" x2="11.5" y2="16"/><line x1="17.5" y1="9" x2="17.5" y2="16"/></svg>',
+        other: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'
+      };
+      return icons[id] || icons.other;
+    }
+
+    const chevronSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+
+    /* In-Page Floating Notification Toast */
+    function showNotification(message, pattern = [120, 60, 180]) {
+      const t = TEXT[currentLang];
+      vibratePhone(pattern);
+      document.getElementById("notif-title").textContent = t.heroTitle;
+      document.getElementById("notif-time").textContent = t.justNow;
+      document.getElementById("notif-msg").textContent = message;
+
+      const toast = document.getElementById("notif-toast");
+      toast.classList.remove("show");
+      void toast.offsetWidth;
+      toast.classList.add("show");
+
+      clearTimeout(notifTimer);
+      notifTimer = setTimeout(hideNotification, 5500);
+    }
+
+    function hideNotification() {
+      document.getElementById("notif-toast").classList.remove("show");
+    }
+
+    function replayNotification() {
+      const msg = currentLang === "hi" ? APP_CONFIG.notificationHi : APP_CONFIG.notificationEn;
+      showNotification(msg, [100, 50, 140]);
+    }
+
+    /* Welcome Modal Continue Action (User gesture guarantees vibration on Android) */
+    function enterLandingPage() {
+      document.getElementById("welcome-overlay").classList.add("hidden");
+      const msg = currentLang === "hi" ? APP_CONFIG.notificationHi : APP_CONFIG.notificationEn;
+      showNotification(msg, [120, 60, 180]);
+    }
+
+    /* Confetti Generator for Welcome Modal */
+    function buildConfetti() {
+      const box = document.getElementById("confetti-box");
+      const colors = ["#4f46e5", "#06b6d4", "#ec4899", "#f59e0b", "#10b981", "#f43f5e"];
+      let html = "";
+      for (let i = 0; i < 20; i++) {
+        const left = (i * 5.2) % 98;
+        const delay = (i * 0.14).toFixed(2);
+        const col = colors[i % colors.length];
+        html += `<span class="confetti" style="left:${left}%;background:${col};animation-delay:${delay}s;"></span>`;
+      }
+      box.innerHTML = html;
+    }
+
+    /* Render Entire Page in Active Language */
+    function renderPage() {
+      const t = TEXT[currentLang];
+      const detected = detectBrand();
+
+      document.documentElement.lang = currentLang;
+      document.getElementById("btn-hi").classList.toggle("active", currentLang === "hi");
+      document.getElementById("btn-en").classList.toggle("active", currentLang === "en");
+
+      // Welcome Modal Text
+      document.getElementById("w-title").textContent = t.welcomeTitle;
+      document.getElementById("w-text").textContent = t.welcomeText;
+      document.getElementById("w-cta").textContent = t.welcomeCta;
+
+      // Hero & Features
+      document.getElementById("official-tag").innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>${t.officialTag}</span>`;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-school").textContent = t.heroSchool;
+      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("feature-strip").innerHTML = t.features
+        .map((f, idx) => `<span class="f-pill fp-${idx + 1}">${f}</span>`)
+        .join("");
+
+      // Store Section Header
+      document.getElementById("stores-heading").textContent = t.storesHeading;
+      document.getElementById("app-ver-chip").textContent = APP_CONFIG.appVersion;
+
+      // Build Store Buttons
+      const stores = [];
+      const hasPlay = Boolean((APP_CONFIG.playStoreUrl || "").trim());
+      if (hasPlay) {
+        stores.push({
+          id: "play",
+          name: t.playName,
+          sub: t.playSub,
+          url: APP_CONFIG.playStoreUrl.trim(),
+          grad: "grad-play",
+          badge: `<span class="pill-badge pill-live">${t.livePlay}</span>`,
+          isBest: false
+        });
+      }
+
+      stores.push(
+        { id: "indus", name: t.indusName, sub: t.indusSub, url: (APP_CONFIG.indusUrl || "").trim(), grad: "grad-indus", isBest: !hasPlay && detected === "indus" },
+        { id: "oppo", name: t.oppoName, sub: t.oppoSub, url: (APP_CONFIG.oppoUrl || "").trim(), grad: "grad-oppo", isBest: !hasPlay && detected === "oppo" },
+        { id: "vivo", name: t.vivoName, sub: t.vivoSub, url: (APP_CONFIG.vivoUrl || "").trim(), grad: "grad-vivo", isBest: !hasPlay && detected === "vivo" },
+        { id: "samsung", name: t.samsungName, sub: t.samsungSub, url: (APP_CONFIG.samsungUrl || "").trim(), grad: "grad-samsung", isBest: !hasPlay && detected === "samsung" },
+        { id: "xiaomi", name: t.xiaomiName, sub: t.xiaomiSub, url: (APP_CONFIG.xiaomiUrl || "").trim(), grad: "grad-xiaomi", isBest: !hasPlay && detected === "xiaomi" }
+      );
+
+      let listHtml = stores.map(st => {
+        const statusPill = st.badge || (st.url
+          ? `<span class="pill-badge pill-live">${t.liveNow}</span>`
+          : `<span class="pill-badge pill-soon">${t.comingSoon}</span>`);
+        const bestPill = st.isBest ? `<span class="pill-badge pill-best">${t.bestForPhone}</span>` : "";
+
+        return `
+          <button class="store-btn ${st.grad} ${st.isBest ? "recommended" : ""}" onclick="handleStoreClick('${st.id}')">
+            <div class="store-icon">${getBrandSvg(st.id)}</div>
+            <div class="store-info">
+              <div class="store-top-row">
+                <span class="store-name">${st.name}</span>
+                ${statusPill}
+                ${bestPill}
+              </div>
+              <span class="store-sub">${st.sub}</span>
+            </div>
+            <div class="store-arrow">${chevronSvg}</div>
+          </button>`;
+      }).join("");
+
+      // Final Highlighted Special Button (Other Phones / Direct APK Page)
+      listHtml += `
+        <button class="store-btn grad-other" onclick="handleOtherPhonesClick()">
+          <div class="store-icon">${getBrandSvg("other")}</div>
+          <div class="store-info">
+            <div class="store-top-row">
+              <span class="store-name">${t.otherName}</span>
+            </div>
+            <span class="store-sub">${t.otherSub}</span>
+          </div>
+          <div class="store-arrow">${chevronSvg}</div>
+        </button>`;
+
+      document.getElementById("store-list").innerHTML = listHtml;
+
+      // Utility Buttons
+      document.getElementById("wa-btn").innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>${t.waBtn}</span>`;
+      document.getElementById("qr-btn").innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v7h-3"/><path d="M14 20h3"/></svg><span>${t.qrBtn}</span>`;
+
+      // Footer
+      document.getElementById("ftr-school").textContent = t.ftrSchool;
+      document.getElementById("ftr-addr").textContent = t.ftrAddr;
+      document.getElementById("call-row").innerHTML = `
+        <a class="call-btn" href="tel:+91${APP_CONFIG.helpline1}" onclick="vibratePhone(45)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>${APP_CONFIG.helpline1}</span>
+        </a>
+        <a class="call-btn" href="tel:+91${APP_CONFIG.helpline2}" onclick="vibratePhone(45)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>${APP_CONFIG.helpline2}</span>
+        </a>`;
+
+      // QR Modal Text
+      document.getElementById("qr-title").textContent = t.qrTitle;
+      document.getElementById("qr-sub").textContent = t.qrSub;
+      document.getElementById("qr-copy-btn").textContent = t.copyLink;
+      document.getElementById("qr-close-btn").textContent = t.close;
+    }
+
+    function setLang(lang) {
+      vibratePhone(35);
+      currentLang = lang === "en" ? "en" : "hi";
+      localStorage.setItem("gurukul_landing_lang", currentLang);
+      renderPage();
+    }
+
+    function handleStoreClick(id) {
+      const map = {
+        play: APP_CONFIG.playStoreUrl,
+        indus: APP_CONFIG.indusUrl,
+        oppo: APP_CONFIG.oppoUrl,
+        vivo: APP_CONFIG.vivoUrl,
+        samsung: APP_CONFIG.samsungUrl,
+        xiaomi: APP_CONFIG.xiaomiUrl
+      };
+      const url = (map[id] || "").trim();
+      if (url) {
+        vibratePhone(45);
+        window.open(url, "_blank", "noopener");
+      } else {
+        showNotification(TEXT[currentLang].underReviewMsg, [60, 40, 60]);
       }
     }
 
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { console.warn(e); }
-    }
-
-    function isHi() { return state.lang === 'hi'; }
-    function T() { return COPY[state.lang] || COPY.en; }
-
-    function escapeHtml(val) {
-      return String(val ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function safeUrl(url) {
-      const s = String(url || '').trim();
-      if (!s) return '';
-      if (/^(https?:\/\/|tel:|mailto:|#)/i.test(s)) return s;
-      return '';
-    }
-
-    async function sha256Hex(str) {
-      const enc = new TextEncoder().encode(str);
-      const buf = await crypto.subtle.digest('SHA-256', enc);
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    async function ensurePasscodeHash() {
-      if (!state.passcodeHash) {
-        const init = String.fromCharCode(..._BC);
-        state.passcodeHash = await sha256Hex(init);
-        saveState();
+    function handleOtherPhonesClick() {
+      const url = (APP_CONFIG.otherPhonesUrl || APP_CONFIG.directApkUrl || "").trim();
+      if (url) {
+        vibratePhone(45);
+        window.open(url, "_blank", "noopener");
+      } else {
+        showNotification(TEXT[currentLang].otherMissingMsg, [60, 40, 60]);
       }
     }
 
-    function toast(msg, type = 'success') {
-      const root = document.getElementById('toast-root');
-      const el = document.createElement('div');
-      el.className = `toast ${type}`;
-      el.innerHTML = `${ico(type === 'success' ? 'check' : 'shieldAlert', 15, '#fff')}<span>${escapeHtml(msg)}</span>`;
-      root.appendChild(el);
-      setTimeout(() => el.remove(), 2800);
+    function shareOnWhatsApp() {
+      vibratePhone(45);
+      const url = window.location.href;
+      const msg = encodeURIComponent(`${TEXT[currentLang].waShareText} ${url}`);
+      window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener");
     }
 
-    function copyText(txt) {
-      const ta = document.createElement('textarea');
-      ta.value = txt;
+    function openQrModal() {
+      vibratePhone(45);
+      const url = encodeURIComponent(window.location.href);
+      document.getElementById("qr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&color=0f172a&data=${url}`;
+      document.getElementById("qr-overlay").classList.remove("hidden");
+    }
+
+    function closeQrModal() {
+      document.getElementById("qr-overlay").classList.add("hidden");
+    }
+
+    function copyCurrentUrl() {
+      const ta = document.createElement("textarea");
+      ta.value = window.location.href;
       document.body.appendChild(ta);
       ta.select();
       try {
-        document.execCommand('copy');
-        toast(T().copyOk, 'success');
-      } catch {
-        toast('Copy failed', 'error');
-      }
+        document.execCommand("copy");
+        showNotification(TEXT[currentLang].copied, 45);
+      } catch (e) {}
       ta.remove();
     }
 
-    // -------------------------------------------------------
-    // Device Detection & Play Store Auto-Visibility
-    // -------------------------------------------------------
-    function getDetectedPhone() {
-      const key = simPhone !== 'auto' ? simPhone : (() => {
-        const ua = (navigator.userAgent || '').toLowerCase();
-        if (/vivo|iqoo/.test(ua)) return 'vivo';
-        if (/oppo|realme|oneplus|cph|rmx/.test(ua)) return 'oppo';
-        if (/samsung|sm-/.test(ua)) return 'samsung';
-        if (/xiaomi|redmi|poco|\bmi\s/.test(ua)) return 'xiaomi';
-        return 'other';
-      })();
-      const labels = {
-        vivo: 'Vivo / iQOO',
-        oppo: 'OPPO / Realme / OnePlus',
-        samsung: 'Samsung Galaxy',
-        xiaomi: 'Xiaomi / Redmi / POCO',
-        other: isHi() ? 'एंड्रॉइड स्मार्टफ़ोन' : 'Android Smartphone'
-      };
-      return { key, label: labels[key] || labels.other };
-    }
-
-    function isPlayStoreVisible() {
-      const ps = state.stores.find(s => s.id === 'playstore');
-      return Boolean(ps && ps.visible && safeUrl(ps.url));
-    }
-
-    function statusBadge(st) {
-      const t = T();
-      if (st === 'available') return `<span class="badge badge-green"><span class="badge-dot"></span>${t.statusAvailable}</span>`;
-      if (st === 'review') return `<span class="badge badge-amber"><span class="badge-dot"></span>${t.statusReview}</span>`;
-      if (st === 'soon') return `<span class="badge badge-slate"><span class="badge-dot"></span>${t.statusSoon}</span>`;
-      return `<span class="badge badge-slate">${t.statusHidden}</span>`;
-    }
-
-    // -------------------------------------------------------
-    // Discreet Hidden Admin Triggers (Zero Visible UI)
-    // -------------------------------------------------------
-    function handleSecretLogoTap() {
-      const now = Date.now();
-      logoTapTimes = logoTapTimes.filter(ts => now - ts < 3000);
-      logoTapTimes.push(now);
-      if (logoTapTimes.length >= 5) {
-        logoTapTimes = [];
-        triggerAdminAccess();
-      }
-    }
-
-    function triggerAdminAccess() {
-      if (isAdminAuth) {
-        currentView = 'admin';
-        renderShell();
-        renderView();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        openAuthModal();
-      }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-        e.preventDefault();
-        triggerAdminAccess();
-      } else if (e.key === 'Escape') {
-        closeModal();
-      }
+    /* Boot on Load */
+    window.addEventListener("DOMContentLoaded", () => {
+      buildConfetti();
+      renderPage();
+      vibratePhone([120, 60, 180]);
     });
-
-    function checkUrlAdminTrigger() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('access') === 'office' || window.location.hash === '#staff-portal') {
-        triggerAdminAccess();
-      }
-    }
-
-    function openAuthModal() {
-      const t = T();
-      openModal(`
-        <form onsubmit="submitAuth(event)" style="padding:24px;display:flex;flex-direction:column;gap:14px;">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 font-bold text-navy text-lg">${ico('lock', 18, '#0F2942')}<span>${t.authTitle}</span></div>
-            <button type="button" class="icon-btn" onclick="closeModal()" aria-label="${t.close}">${ico('x', 16)}</button>
-          </div>
-          <input id="auth-pass-inp" type="password" class="input" required autocomplete="current-password" placeholder="${t.authPassPh}" />
-          <div class="flex gap-2">
-            <button type="button" class="btn btn-outline btn-block" onclick="closeModal()">${t.cancel}</button>
-            <button type="submit" class="btn btn-navy btn-block">${t.authSubmit}</button>
-          </div>
-        </form>
-      `);
-      setTimeout(() => document.getElementById('auth-pass-inp')?.focus(), 60);
-    }
-
-    async function submitAuth(e) {
-      e.preventDefault();
-      await ensurePasscodeHash();
-      const val = document.getElementById('auth-pass-inp').value;
-      const hash = await sha256Hex(val);
-      if (hash === state.passcodeHash) {
-        isAdminAuth = true;
-        sessionStorage.setItem(SESSION_FLAG, '1');
-        closeModal();
-        currentView = 'admin';
-        renderShell();
-        renderView();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        toast(T().authWrong, 'error');
-      }
-    }
-
-    function lockAndExitAdmin() {
-      isAdminAuth = false;
-      sessionStorage.removeItem(SESSION_FLAG);
-      currentView = 'apps';
-      try {
-        const cleanUrl = window.location.pathname;
-        window.history.replaceState({}, document.title, cleanUrl);
-      } catch {}
-      renderShell();
-      renderView();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // -------------------------------------------------------
-    // Shell, Navigation & Language Switcher
-    // -------------------------------------------------------
-    function setLang(lang) {
-      state.lang = lang === 'hi' ? 'hi' : 'en';
-      document.documentElement.lang = state.lang;
-      saveState();
-      renderShell();
-      renderView();
-    }
-
-    function navigate(view) {
-      if (view === 'admin' && !isAdminAuth) { openAuthModal(); return; }
-      currentView = view;
-      closeSidebar();
-      renderShell();
-      renderView();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openSidebar() {
-      document.getElementById('sidebar').classList.add('open');
-      document.getElementById('sidebar-backdrop').classList.remove('hidden');
-    }
-    function closeSidebar() {
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('sidebar-backdrop').classList.add('hidden');
-    }
-    function openModal(html) {
-      document.getElementById('modal-box').innerHTML = html;
-      document.getElementById('modal-overlay').classList.remove('hidden');
-    }
-    function closeModal() {
-      document.getElementById('modal-overlay').classList.add('hidden');
-    }
-
-    function renderShell() {
-      const t = T();
-      const s = state.school;
-      document.getElementById('lang-en').classList.toggle('active', !isHi());
-      document.getElementById('lang-hi').classList.toggle('active', isHi());
-      document.getElementById('menu-btn').innerHTML = ico('menu', 20);
-      document.getElementById('share-top-btn').innerHTML = `${ico('share', 16)}<span class="share-txt">${t.share}</span>`;
-      document.getElementById('fab-chat').innerHTML = ico('chat', 22, '#fff');
-      document.getElementById('side-sos-btn').innerHTML = `${ico('phone', 15, '#DC2626')}<span>${t.emergencyBtn}</span>`;
-
-      document.getElementById('side-school-name').textContent = isHi() ? s.shortHi : s.shortEn;
-      document.getElementById('side-school-loc').textContent = isHi() ? s.locHi : s.locEn;
-      document.getElementById('side-logo-img').src = safeUrl(s.logoUrl) || 'https://gsssdhankoli.github.io/Logo.png/logo.png';
-      document.getElementById('mob-logo-img').src = safeUrl(s.logoUrl) || 'https://gsssdhankoli.github.io/Logo.png/logo.png';
-
-      const navItems = [
-        { id: 'apps', icon: 'apps', label: t.navApps },
-        { id: 'apk', icon: 'download', label: t.navApk },
-        { id: 'student', icon: 'grad', label: t.navStudent },
-        { id: 'safety', icon: 'shield', label: t.navSafety },
-        { id: 'help', icon: 'help', label: t.navHelp }
-      ];
-
-      document.getElementById('sidebar-nav').innerHTML = `
-        <div class="nav-section-title">${t.navMainGroup}</div>
-        ${navItems.map(i => `
-          <button class="nav-item ${currentView === i.id ? 'active' : ''}" onclick="navigate('${i.id}')">
-            ${ico(i.icon, 18, currentView === i.id ? '#1D4ED8' : '#64748B')}
-            <span>${i.label}</span>
-          </button>`).join('')}`;
-
-      document.getElementById('bottom-nav').innerHTML = navItems.map(i => `
-        <button class="bnav-btn ${currentView === i.id ? 'active' : ''}" onclick="navigate('${i.id}')">
-          ${ico(i.icon, 19, currentView === i.id ? '#1D4ED8' : '#64748B')}
-          <span>${i.label}</span>
-        </button>`).join('');
-
-      const titleMap = {
-        apps: t.heroTitle, apk: t.navApk, student: t.navStudent,
-        safety: t.navSafety, help: t.navHelp, admin: t.authTitle
-      };
-      document.getElementById('topbar-title').textContent = titleMap[currentView] || t.heroTitle;
-
-      // Hide FAB when inside Admin workspace
-      document.getElementById('fab-chat').classList.toggle('hidden', currentView === 'admin');
-
-      // Notice Banner
-      const n = state.notice;
-      const nText = isHi() ? n.textHi : n.textEn;
-      document.getElementById('notice-slot').innerHTML = (n.enabled && nText) ? `
-        <div class="notice-bar ${n.tone === 'amber' ? 'amber' : n.tone === 'red' ? 'red' : ''}">
-          <div class="flex items-center gap-2">${ico('bell', 15)}<span>${escapeHtml(nText)}</span></div>
-          <button onclick="state.notice.enabled=false; renderShell();" style="border:none;background:none;color:inherit;font-weight:700;min-width:36px;min-height:32px;" aria-label="${t.close}">${ico('x', 15)}</button>
-        </div>` : '';
-
-      // Public Footer (strictly zero legal/certificate/admin items)
-      document.getElementById('ftr-school').textContent = isHi() ? s.nameHi : s.nameEn;
-      document.getElementById('ftr-op').textContent = isHi() ? s.operatorHi : s.operatorEn;
-      document.getElementById('ftr-addr').textContent = isHi() ? s.addressHi : s.addressEn;
-      document.getElementById('ftr-contact-h').textContent = t.contactHead;
-      document.getElementById('ftr-contact-list').innerHTML = `
-        <a href="tel:${escapeHtml(s.phone1.replace(/[^\d+]/g, ''))}" style="color:var(--accent);font-weight:600;">${escapeHtml(s.phone1)}</a>
-        <a href="tel:${escapeHtml(s.phone2.replace(/[^\d+]/g, ''))}" style="color:var(--accent);font-weight:600;">${escapeHtml(s.phone2)}</a>
-        <a href="mailto:${escapeHtml(s.email)}" class="text-2" style="word-break:break-all;">${escapeHtml(s.email)}</a>`;
-      document.getElementById('ftr-quick-h').textContent = t.linksHead;
-      document.getElementById('ftr-quick-links').innerHTML = `
-        <button onclick="navigate('apps')" class="text-2" style="background:none;border:none;padding:2px 0;font-size:13px;">${t.navApps}</button>
-        <button onclick="navigate('apk')" class="text-2" style="background:none;border:none;padding:2px 0;font-size:13px;">${t.navApk}</button>
-        <button onclick="navigate('safety')" class="text-2" style="background:none;border:none;padding:2px 0;font-size:13px;">${t.navSafety}</button>
-        <button onclick="navigate('help')" class="text-2" style="background:none;border:none;padding:2px 0;font-size:13px;">${t.navHelp}</button>`;
-      document.getElementById('ftr-copy').textContent = `© 2026 ${isHi() ? s.operatorHi : s.operatorEn}`;
-      const fWeb = document.getElementById('ftr-web');
-      fWeb.href = safeUrl(s.website) || 'https://gsssdhankoli.github.io';
-      fWeb.textContent = (safeUrl(s.website) || 'https://gsssdhankoli.github.io').replace(/^https?:\/\//, '');
-    }
-
-    // -------------------------------------------------------
-    // View Router
-    // -------------------------------------------------------
-    function renderView() {
-      const ws = document.getElementById('workspace');
-      if (currentView === 'apps') ws.innerHTML = viewApps();
-      else if (currentView === 'apk') ws.innerHTML = viewApk();
-      else if (currentView === 'student') ws.innerHTML = viewStudent();
-      else if (currentView === 'safety') ws.innerHTML = viewSafety();
-      else if (currentView === 'help') ws.innerHTML = viewHelp();
-      else if (currentView === 'admin' && isAdminAuth) ws.innerHTML = viewAdmin();
-      else ws.innerHTML = viewApps();
-    }
-
-    // -------------------------------------------------------
-    // MODULE 1: APP HUB
-    // -------------------------------------------------------
-    function viewApps() {
-      const t = T();
-      const s = state.school;
-      const dev = getDetectedPhone();
-      const q = searchQuery.trim().toLowerCase();
-      const psShow = isPlayStoreVisible();
-      const ps = state.stores.find(x => x.id === 'playstore');
-
-      const visibleStores = state.stores.filter(st => {
-        if (st.id === 'playstore') return false;
-        if (!st.visible || st.status === 'hidden') return false;
-        if (!q) return true;
-        return `${st.name} ${st.descEn} ${st.descHi}`.toLowerCase().includes(q);
-      });
-
-      const matchedLinks = q ? state.studentLinks.filter(l => l.enabled && `${l.titleEn} ${l.titleHi} ${l.descEn} ${l.descHi}`.toLowerCase().includes(q)) : [];
-      const matchedFaqs = q ? state.faqs.filter(f => `${f.qEn} ${f.qHi} ${f.aEn} ${f.aHi}`.toLowerCase().includes(q)) : [];
-
-      return `
-        <!-- Hero Card -->
-        <section class="hero-card">
-          <div class="hero-top">
-            <div class="hero-logo" onclick="handleSecretLogoTap()">
-              <img src="${safeUrl(s.logoUrl) || 'https://gsssdhankoli.github.io/Logo.png/logo.png'}" alt="School Logo"
-                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-              <svg class="hidden" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0F2942" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <div style="flex:1;min-width:210px;">
-              <h1 style="margin:0;font-size:clamp(22px,3.2vw,28px);font-weight:800;letter-spacing:-0.02em;">${t.heroTitle}</h1>
-              <p style="margin:6px 0 0;color:#DBEAFE;font-size:14px;max-width:640px;">${t.heroTag}</p>
-            </div>
-          </div>
-          <div class="hero-search">
-            ${ico('search', 18, '#64748B')}
-            <input type="search" value="${escapeHtml(searchQuery)}" oninput="searchQuery=this.value; renderView(); const inp=document.querySelector('.hero-search input'); if(inp){inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length);}" placeholder="${t.searchPh}" aria-label="${t.searchPh}" />
-            ${searchQuery ? `<button onclick="searchQuery=''; renderView();" style="border:none;background:none;color:#64748B;padding:4px;" aria-label="Clear">${ico('x', 16)}</button>` : ''}
-          </div>
-        </section>
-
-        <!-- Smart Phone Detection Card -->
-        <section class="card p-4" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
-          <div class="flex items-center gap-3">
-            <div style="width:42px;height:42px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;">${ico('smartphone', 20, '#1D4ED8')}</div>
-            <div>
-              <div class="text-xs text-3 font-semibold">${t.detectedTitle}</div>
-              <div class="font-bold text-navy">${escapeHtml(dev.label)}</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <label for="other-phone-sel" class="text-xs font-semibold text-2">${t.otherPhone}</label>
-            <select id="other-phone-sel" class="select" style="width:auto;min-height:38px;padding:4px 10px;font-size:13px;" onchange="simPhone=this.value; renderView();">
-              <option value="auto" ${simPhone === 'auto' ? 'selected' : ''}>${t.autoDetect}</option>
-              <option value="vivo" ${simPhone === 'vivo' ? 'selected' : ''}>Vivo / iQOO</option>
-              <option value="oppo" ${simPhone === 'oppo' ? 'selected' : ''}>OPPO / Realme / OnePlus</option>
-              <option value="samsung" ${simPhone === 'samsung' ? 'selected' : ''}>Samsung Galaxy</option>
-              <option value="xiaomi" ${simPhone === 'xiaomi' ? 'selected' : ''}>Xiaomi / Redmi / POCO</option>
-              <option value="other" ${simPhone === 'other' ? 'selected' : ''}>Other Android</option>
-            </select>
-          </div>
-        </section>
-
-        <!-- Google Play Store Card (Auto-Hidden When URL Is Empty) -->
-        ${psShow ? `
-          <section class="card p-5" style="border:2px solid var(--green-border);background:var(--green-soft);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
-            <div class="flex items-center gap-3">
-              <div style="width:48px;height:48px;border-radius:12px;background:#fff;border:1px solid var(--green-border);display:flex;align-items:center;justify-content:center;">${storeEmblem('playstore')}</div>
-              <div>
-                <div class="flex items-center gap-2 flex-wrap">
-                  <strong class="text-navy" style="font-size:16px;">Google Play Store</strong>
-                  <span class="badge badge-green"><span class="badge-dot"></span>${t.playBadge}</span>
-                </div>
-                <div class="text-sm text-2 mt-1">${escapeHtml(isHi() ? ps.descHi : ps.descEn)}</div>
-              </div>
-            </div>
-            <button class="btn btn-green" onclick="openStoreLink('playstore')">${ico('ext', 16, '#fff')}<span>${t.playBtn}</span></button>
-          </section>` : ''}
-
-        <!-- Phone Brand Stores Grid -->
-        <section style="display:flex;flex-direction:column;gap:12px;">
-          <div>
-            <h2 class="text-lg font-bold text-navy" style="margin:0;">${t.storesHead}</h2>
-            <p class="text-sm text-3" style="margin:2px 0 0;">${t.storesSub}</p>
-          </div>
-          ${visibleStores.length ? `
-            <div class="grid-3">
-              ${visibleStores.map(st => {
-                const isRec = !psShow && dev.key === st.id;
-                const canOpen = st.status === 'available' && Boolean(safeUrl(st.url));
-                return `
-                  <article class="card p-5" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;${isRec ? 'border:2px solid var(--accent);box-shadow:0 0 0 3px rgba(29,78,216,0.08);' : ''}">
-                    <div style="display:flex;flex-direction:column;gap:10px;">
-                      <div class="flex items-start justify-between gap-2">
-                        <div style="width:46px;height:46px;border-radius:11px;border:1px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;">${storeEmblem(st.id)}</div>
-                        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
-                          ${statusBadge(st.status)}
-                          ${isRec ? `<span class="badge badge-blue">${t.bestOpt}</span>` : ''}
-                        </div>
-                      </div>
-                      <div>
-                        <div class="font-bold text-navy" style="font-size:15px;">${escapeHtml(st.name)}</div>
-                        <div class="text-sm text-2 mt-1">${escapeHtml(isHi() ? st.descHi : st.descEn)}</div>
-                      </div>
-                    </div>
-                    <button class="btn ${canOpen ? 'btn-accent' : 'btn-soft'} btn-block" ${canOpen ? '' : 'disabled'} onclick="openStoreLink('${st.id}')">
-                      ${canOpen ? `${ico('ext', 15, '#fff')}<span>${t.openStore}</span>` : `<span>${st.status === 'review' ? t.statusReview : t.statusSoon}</span>`}
-                    </button>
-                  </article>`;
-              }).join('')}
-            </div>` : `<div class="card p-5 text-3 text-sm">${t.noMatch}</div>`}
-        </section>
-
-        <!-- Search Cross-Results (if searching) -->
-        ${matchedLinks.length ? `
-          <section class="card p-4">
-            <div class="font-bold text-navy mb-2">${t.studentHead}</div>
-            <div class="grid-3">${matchedLinks.map(l => `<button class="btn btn-outline btn-block" style="justify-content:flex-start;" onclick="navigate('student')">${ico(l.icon, 16, '#1D4ED8')}<span>${escapeHtml(isHi() ? l.titleHi : l.titleEn)}</span></button>`).join('')}</div>
-          </section>` : ''}
-        ${matchedFaqs.length ? `
-          <section style="display:flex;flex-direction:column;gap:8px;">
-            <div class="font-bold text-navy">${t.faqHead}</div>
-            ${matchedFaqs.map(f => `<details class="acc"><summary>${escapeHtml(isHi() ? f.qHi : f.qEn)}${ico('chevronDown', 16)}</summary><div class="acc-body">${escapeHtml(isHi() ? f.aHi : f.aEn)}</div></details>`).join('')}
-          </section>` : ''}
-
-        <!-- Bottom Fallback Direct APK Card -->
-        <section class="card p-6" style="background:var(--navy);color:#fff;border-color:var(--navy);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
-          <div>
-            <h3 style="margin:0;font-size:18px;font-weight:700;">${t.fallbackTitle}</h3>
-            <p style="margin:4px 0 0;color:#CBD5E1;font-size:13.5px;max-width:600px;">${t.fallbackSub}</p>
-          </div>
-          <button class="btn" style="background:#fff;color:var(--navy);" onclick="openFallbackPage()">
-            ${ico('download', 17, '#0F2942')}
-            <span>${state.app.useExternalPage && safeUrl(state.app.externalLaunchUrl) ? t.fallbackExtBtn : t.fallbackBtn}</span>
-          </button>
-        </section>`;
-    }
-
-    // -------------------------------------------------------
-    // MODULE 2: PLAY STORE-STYLE DIRECT APK STOREFRONT
-    // -------------------------------------------------------
-    function viewApk() {
-      const t = T();
-      const a = state.app;
-      const s = state.school;
-      const sha = a.sha256.trim();
-
-      return `
-        <div>
-          <button class="btn btn-outline btn-sm" onclick="navigate('apps')">${ico('arrowLeft', 15)}<span>${t.backAll}</span></button>
-        </div>
-
-        <section class="card p-6" style="display:flex;flex-direction:column;gap:22px;">
-          <div class="flex items-start gap-4 flex-wrap">
-            <div style="width:76px;height:76px;border-radius:16px;border:1px solid var(--border);background:var(--surface-alt);padding:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-              <img src="${safeUrl(s.logoUrl) || 'https://gsssdhankoli.github.io/Logo.png/logo.png'}" alt="App Icon" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none';" />
-            </div>
-            <div style="flex:1;min-width:210px;">
-              <h1 style="margin:0;font-size:22px;font-weight:800;color:var(--navy);">${escapeHtml(isHi() ? a.nameHi : a.nameEn)}</h1>
-              <div class="text-sm font-semibold text-green mt-1 flex items-center gap-1">${escapeHtml(isHi() ? s.nameHi : s.nameEn)} ${ico('shield', 15, '#15803D')}</div>
-              <div class="flex flex-wrap gap-2 mt-3">
-                <span class="badge badge-green">${t.apkFree}</span>
-                <span class="badge badge-blue">${t.apkSafe}</span>
-                <span class="badge badge-slate tabular">v${escapeHtml(a.version)}</span>
-                <span class="badge badge-slate">${escapeHtml(a.size)}</span>
-                <span class="badge badge-slate">${t.apkAudience}</span>
-              </div>
-            </div>
-            <button class="btn btn-green" style="min-width:190px;" onclick="downloadDirectApk()">${ico('download', 17, '#fff')}<span>${t.downloadApk}</span></button>
-          </div>
-
-          <!-- Inside the App -->
-          <div>
-            <h2 class="text-lg font-bold text-navy" style="margin:0 0 12px;">${t.insideApp}</h2>
-            <div class="grid-3">
-              ${state.studentLinks.filter(l => l.enabled).map(l => `
-                <div class="card p-4" style="background:var(--bg);display:flex;gap:12px;align-items:flex-start;">
-                  <div style="width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;">${ico(l.icon, 18, '#1D4ED8')}</div>
-                  <div>
-                    <div class="font-bold text-navy text-sm">${escapeHtml(isHi() ? l.titleHi : l.titleEn)}</div>
-                    <div class="text-xs text-2 mt-1">${escapeHtml(isHi() ? l.descHi : l.descEn)}</div>
-                  </div>
-                </div>`).join('')}
-            </div>
-          </div>
-
-          <!-- What's New -->
-          <div class="card p-4" style="background:var(--accent-soft);border-color:var(--accent-border);">
-            <div class="font-bold text-navy text-sm">${t.whatsNew} (v${escapeHtml(a.version)})</div>
-            <p class="text-sm text-2" style="margin:6px 0 0;">${escapeHtml(isHi() ? a.whatsNewHi : a.whatsNewEn)}</p>
-          </div>
-
-          <!-- 3-Step Visual Install Guide -->
-          <div>
-            <h2 class="text-lg font-bold text-navy" style="margin:0 0 12px;">${t.installHead}</h2>
-            <div class="grid-3">
-              <div class="card p-4"><div class="font-bold text-navy">${t.step1T}</div><div class="text-sm text-2 mt-1">${t.step1D}</div></div>
-              <div class="card p-4"><div class="font-bold text-navy">${t.step2T}</div><div class="text-sm text-2 mt-1">${t.step2D}</div></div>
-              <div class="card p-4"><div class="font-bold text-navy">${t.step3T}</div><div class="text-sm text-2 mt-1">${t.step3D}</div></div>
-            </div>
-          </div>
-
-          <!-- About & Safety -->
-          <div class="card p-4" style="background:var(--bg);">
-            <div class="font-bold text-navy text-sm">${t.aboutSafeT}</div>
-            <p class="text-sm text-2" style="margin:6px 0 0;">${t.aboutSafeD} (${escapeHtml(a.minAndroid)})</p>
-          </div>
-
-          <!-- Optional SHA-256 Verification Accordion (hidden when blank) -->
-          ${sha ? `
-            <details class="acc">
-              <summary>${t.verifyTitle}${ico('chevronDown', 16)}</summary>
-              <div class="acc-body">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <code class="text-xs tabular" style="word-break:break-all;">SHA-256: ${escapeHtml(sha)}</code>
-                  <button class="btn btn-outline btn-sm" onclick="copyText('${escapeHtml(sha)}')">${ico('copy', 14)}<span>Copy</span></button>
-                </div>
-              </div>
-            </details>` : ''}
-        </section>`;
-    }
-
-    // -------------------------------------------------------
-    // MODULE 3: STUDENT CORNER
-    // -------------------------------------------------------
-    function viewStudent() {
-      const t = T();
-      const active = state.studentLinks.filter(l => l.enabled);
-      return `
-        <div>
-          <h1 class="text-xl font-bold text-navy" style="margin:0;">${t.studentHead}</h1>
-          <p class="text-sm text-3" style="margin:4px 0 0;">${t.studentSub}</p>
-        </div>
-        <div class="grid-3">
-          ${active.map(l => {
-            const url = safeUrl(l.url);
-            return `
-              <article class="card p-5" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
-                <div>
-                  <div style="width:44px;height:44px;border-radius:11px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:12px;">${ico(l.icon, 21, '#1D4ED8')}</div>
-                  <div class="font-bold text-navy" style="font-size:15.5px;">${escapeHtml(isHi() ? l.titleHi : l.titleEn)}</div>
-                  <div class="text-sm text-2 mt-1">${escapeHtml(isHi() ? l.descHi : l.descEn)}</div>
-                </div>
-                ${url
-                  ? `<a class="btn btn-outline btn-block" href="${escapeHtml(url)}" target="_blank" rel="noopener">${t.openService} ${ico('ext', 14)}</a>`
-                  : `<button class="btn btn-soft btn-block" onclick="navigate('apk')">${t.inAppOnly}</button>`}
-              </article>`;
-          }).join('')}
-        </div>`;
-    }
-
-    // -------------------------------------------------------
-    // MODULE 4: SCHOOL & STUDENT SAFETY CENTER
-    // -------------------------------------------------------
-    function viewSafety() {
-      const t = T();
-      const s = state.school;
-      const helplines = [
-        { lbl: isHi() ? 'राष्ट्रीय आपातकाल' : 'National Emergency', num: '112' },
-        { lbl: isHi() ? 'चाइल्डलाइन इंडिया' : 'Childline India', num: '1098' },
-        { lbl: isHi() ? 'पुलिस' : 'Police', num: '100' },
-        { lbl: isHi() ? 'एम्बुलेंस' : 'Ambulance', num: '108' },
-        { lbl: isHi() ? 'अग्निशमन' : 'Fire', num: '101' },
-        { lbl: isHi() ? 'महिला हेल्पलाइन' : 'Women Helpline', num: '181' },
-        { lbl: isHi() ? 'साइबर अपराध' : 'Cyber Crime', num: '1930' },
-        { lbl: isHi() ? 'विद्यालय हेल्पलाइन' : 'School Helpline', num: s.phone1 }
-      ];
-      const steps = [
-        { h: isHi() ? 'अग्नि सुरक्षा' : 'Fire Safety', b: isHi() ? 'शांत रहें, निकटतम सुरक्षित निकास से बाहर निकलें और खुले मैदान में एकत्र हों। 101 पर कॉल करें।' : 'Stay calm, exit via the nearest safe route, gather in an open area, and call 101.' },
-        { h: isHi() ? 'चिकित्सा सहायता' : 'Medical Aid', b: isHi() ? 'शिक्षक या विद्यालय कार्यालय को तुरंत सूचित करें, प्राथमिक चिकित्सा दें और आवश्यकता होने पर 108 पर कॉल करें।' : 'Inform a teacher or the school office immediately, provide first-aid, and call 108 if needed.' },
-        { h: isHi() ? 'बस देरी या खराबी' : 'Bus Delay / Breakdown', b: isHi() ? 'वाहन में सुरक्षित रहें या सड़क से दूर खड़े हों। विद्यालय कार्यालय व अभिभावकों को तुरंत सूचित करें।' : 'Stay safely inside or well away from traffic. Contact the school helpline and inform parents immediately.' },
-        { h: isHi() ? 'बदमाशी / उत्पीड़न' : 'Bullying / Harassment', b: isHi() ? 'इसे चुपचाप सहन न करें। तुरंत शिक्षक, अभिभावक, नीचे दिए गए गोपनीय फ़ॉर्म या चाइल्डलाइन 1098 को सूचित करें।' : 'Never ignore it. Report immediately to a trusted teacher, parent, the private form below, or Childline 1098.' },
-        { h: isHi() ? 'OTP / साइबर धोखाधड़ी' : 'OTP / Cyber Fraud', b: isHi() ? 'किसी भी कॉल या लिंक पर ओटीपी/पासवर्ड न बताएं। धोखाधड़ी होने पर तुरंत 1930 पर कॉल करें।' : 'Never share OTPs or passwords on calls or links. In case of online fraud, call 1930 immediately.' },
-        { h: isHi() ? 'लू / प्रतिकूल मौसम' : 'Severe Weather / Heatwave', b: isHi() ? 'छायादार स्थान पर रहें, पर्याप्त पानी पिएं और तबीयत खराब होने पर तुरंत विद्यालय स्टाफ को बताएं।' : 'Stay shaded, drink plenty of water, and inform school staff immediately if feeling dizzy or unwell.' }
-      ];
-
-      return `
-        <div>
-          <h1 class="text-xl font-bold text-navy" style="margin:0;">${t.safetyHead}</h1>
-          <p class="text-sm text-3" style="margin:4px 0 0;">${t.safetySub}</p>
-        </div>
-
-        <!-- 1-Tap Emergency Helplines -->
-        <section style="display:flex;flex-direction:column;gap:10px;">
-          <h2 class="text-lg font-bold text-navy" style="margin:0;">${t.helplinesHead}</h2>
-          <div class="grid-4">
-            ${helplines.map(h => `
-              <a href="tel:${escapeHtml(h.num.replace(/[^\d+]/g, ''))}" class="card p-4" style="border-color:var(--red-border);background:var(--red-soft);display:flex;flex-direction:column;gap:4px;min-height:76px;justify-content:center;">
-                <span class="text-xs font-semibold text-navy">${escapeHtml(h.lbl)}</span>
-                <span class="text-lg font-bold text-red tabular">${escapeHtml(h.num)}</span>
-              </a>`).join('')}
-          </div>
-        </section>
-
-        <!-- Private Reporting & Ticket Lookup -->
-        <section class="grid-2" style="align-items:start;">
-          <form class="card p-5" style="display:flex;flex-direction:column;gap:12px;" onsubmit="submitSafetyReport(event)">
-            <div>
-              <h2 class="text-lg font-bold text-navy" style="margin:0;">${t.reportHead}</h2>
-              <p class="text-xs text-3" style="margin:3px 0 0;">${t.reportSub}</p>
-            </div>
-            <label class="flex items-center gap-2 text-sm font-semibold text-navy" style="cursor:pointer;min-height:36px;">
-              <input id="rep-anon" type="checkbox" checked onchange="document.getElementById('rep-id-fields').classList.toggle('hidden', this.checked)" />
-              <span>${t.anonToggle}</span>
-            </label>
-            <div id="rep-id-fields" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
-              <div><label class="label">${t.nameLbl}</label><input id="rep-name" class="input" /></div>
-              <div class="grid-2">
-                <div><label class="label">${t.classLbl}</label><input id="rep-cls" class="input" /></div>
-                <div><label class="label">${t.phoneLbl}</label><input id="rep-phone" class="input" /></div>
-              </div>
-            </div>
-            <div>
-              <label class="label">${t.catLbl}</label>
-              <select id="rep-cat" class="select">
-                <option value="Bullying">${isHi() ? 'बदमाशी / उत्पीड़न' : 'Bullying / Harassment'}</option>
-                <option value="Transport">${isHi() ? 'बस / परिवहन सुरक्षा' : 'Transport / Bus Safety'}</option>
-                <option value="Campus">${isHi() ? 'परिसर सुरक्षा' : 'Campus Safety Concern'}</option>
-                <option value="Online">${isHi() ? 'ऑनलाइन / साइबर सुरक्षा' : 'Online / Cyber Safety'}</option>
-                <option value="Suggestion">${isHi() ? 'सुझाव / अन्य' : 'Suggestion / Other'}</option>
-              </select>
-            </div>
-            <div><label class="label">${t.msgLbl}</label><textarea id="rep-msg" class="textarea" required></textarea></div>
-            <button type="submit" class="btn btn-navy btn-block">${t.submitReport}</button>
-          </form>
-
-          <div style="display:flex;flex-direction:column;gap:16px;">
-            <div class="card p-5" style="display:flex;flex-direction:column;gap:10px;">
-              <div class="font-bold text-navy">${t.trackHead}</div>
-              <div class="flex gap-2">
-                <input id="track-input" class="input tabular" placeholder="${t.trackPh}" />
-                <button class="btn btn-accent" onclick="lookupTicket()">${t.trackBtn}</button>
-              </div>
-              <div id="track-output"></div>
-            </div>
-
-            <div class="card p-5" style="background:var(--green-soft);border-color:var(--green-border);">
-              <div class="font-bold text-navy mb-2 flex items-center gap-2">${ico('shield', 18, '#15803D')}<span>${t.privacyHead}</span></div>
-              <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--ink-2);display:flex;flex-direction:column;gap:6px;">
-                ${t.privacyPoints.map(p => `<li>${escapeHtml(p)}</li>`).join('')}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <!-- Transport Safety & Gate Pass -->
-        <section class="grid-2" style="align-items:start;">
-          <div class="card p-5" style="display:flex;flex-direction:column;gap:10px;">
-            <h2 class="text-lg font-bold text-navy flex items-center gap-2" style="margin:0;">${ico('bus', 20, '#1D4ED8')}<span>${t.transportHead}</span></h2>
-            <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;">
-              ${t.busChecks.map(c => `<li>${escapeHtml(c)}</li>`).join('')}
-            </ul>
-          </div>
-          <form class="card p-5" style="display:flex;flex-direction:column;gap:10px;" onsubmit="submitGatePass(event)">
-            <div class="font-bold text-navy">${t.gpHead}</div>
-            <div class="grid-2">
-              <div><label class="label">${t.gpStudent}</label><input id="gp-student" class="input" required /></div>
-              <div><label class="label">${t.classLbl}</label><input id="gp-cls" class="input" required /></div>
-            </div>
-            <div><label class="label">${t.gpGuardian}</label><input id="gp-guardian" class="input" required /></div>
-            <div><label class="label">${t.gpTime}</label><input id="gp-time" type="datetime-local" class="input" required /></div>
-            <div><label class="label">${t.gpReason}</label><input id="gp-reason" class="input" required /></div>
-            <button type="submit" class="btn btn-accent btn-block">${t.gpSubmit}</button>
-          </form>
-        </section>
-
-        <!-- Emergency Response Accordion -->
-        <section style="display:flex;flex-direction:column;gap:8px;">
-          <h2 class="text-lg font-bold text-navy" style="margin:0;">${t.respHead}</h2>
-          ${steps.map(st => `<details class="acc"><summary>${escapeHtml(st.h)}${ico('chevronDown', 16)}</summary><div class="acc-body">${escapeHtml(st.b)}</div></details>`).join('')}
-        </section>`;
-    }
-
-    // -------------------------------------------------------
-    // MODULE 5: HELP, FAQs & CHAT
-    // -------------------------------------------------------
-    function viewHelp() {
-      const t = T();
-      return `
-        <div>
-          <h1 class="text-xl font-bold text-navy" style="margin:0;">${t.helpHead}</h1>
-        </div>
-        <div class="grid-3">
-          <div class="card p-4"><div class="font-bold text-navy">${t.step1T}</div><div class="text-sm text-2 mt-1">${t.step1D}</div></div>
-          <div class="card p-4"><div class="font-bold text-navy">${t.step2T}</div><div class="text-sm text-2 mt-1">${t.step2D}</div></div>
-          <div class="card p-4"><div class="font-bold text-navy">${t.step3T}</div><div class="text-sm text-2 mt-1">${t.step3D}</div></div>
-        </div>
-        <section style="display:flex;flex-direction:column;gap:8px;">
-          <h2 class="text-lg font-bold text-navy" style="margin:0;">${t.faqHead}</h2>
-          ${state.faqs.map(f => `<details class="acc"><summary>${escapeHtml(isHi() ? f.qHi : f.qEn)}${ico('chevronDown', 16)}</summary><div class="acc-body">${escapeHtml(isHi() ? f.aHi : f.aEn)}</div></details>`).join('')}
-        </section>
-        ${renderChatCard()}`;
-    }
-
-    function renderChatCard(inModal = false) {
-      const t = T();
-      return `
-        <section class="card" style="overflow:hidden;border:${inModal ? 'none' : '1px solid var(--border)'};">
-          <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg);">
-            <div class="font-bold text-navy flex items-center gap-2">${ico('chat', 18, '#1D4ED8')}<span>${t.chatHead}</span></div>
-            ${inModal ? `<button class="icon-btn" onclick="closeModal()" aria-label="${t.close}">${ico('x', 16)}</button>` : ''}
-          </div>
-          <div id="chat-feed-${inModal ? 'm' : 'p'}" style="padding:14px;display:flex;flex-direction:column;gap:10px;max-height:320px;overflow-y:auto;background:var(--bg);">
-            ${state.chats.map(c => `
-              <div style="align-self:${c.sender === 'user' ? 'flex-end' : 'flex-start'};max-width:84%;padding:10px 13px;border-radius:12px;font-size:13.5px;border:1px solid ${c.sender === 'user' ? 'var(--navy)' : 'var(--border)'};background:${c.sender === 'user' ? 'var(--navy)' : '#fff'};color:${c.sender === 'user' ? '#fff' : 'var(--ink)'};">
-                <div>${escapeHtml(c.text)}</div>
-                <div style="font-size:10.5px;opacity:0.7;margin-top:3px;">${escapeHtml(c.time)}</div>
-              </div>`).join('')}
-          </div>
-          <form onsubmit="sendStudentChat(event, ${inModal})" style="padding:12px;border-top:1px solid var(--border);display:flex;gap:8px;background:#fff;">
-            <input name="msg" class="input" required placeholder="${t.chatPh}" />
-            <button type="submit" class="btn btn-navy">${t.send}</button>
-          </form>
-        </section>`;
-    }
-
-    function openChatModal() {
-      openModal(renderChatCard(true));
-      const feed = document.getElementById('chat-feed-m');
-      if (feed) feed.scrollTop = feed.scrollHeight;
-    }
-
-    function sendStudentChat(e, inModal) {
-      e.preventDefault();
-      const txt = e.target.msg.value.trim();
-      if (!txt) return;
-      const now = new Date().toTimeString().slice(0, 5);
-      state.chats.push({ id: 'c' + Date.now(), sender: 'user', text: txt, time: now });
-
-      const low = txt.toLowerCase();
-      let reply = '';
-      if (/install|apk|download|इंस्टॉल|डाउनलोड/.test(low)) {
-        reply = isHi() ? 'ऐप इंस्टॉल करने के लिए "डायरेक्ट APK" टैब खोलें, APK डाउनलोड करें और एक बार ब्राउज़र इंस्टॉल की अनुमति दें।' : 'Open the "Direct APK" tab, tap Download APK, allow browser install once, and open the app.';
-      } else if (/login|password|id|लॉगिन|पासवर्ड/.test(low)) {
-        reply = isHi() ? 'अपनी छात्र आईडी के लिए विद्यालय कार्यालय से संपर्क करें या हेल्पलाइन ' + state.school.phone1 + ' पर कॉल करें।' : 'Contact the school office for your Student ID or call ' + state.school.phone1 + '.';
-      } else if (/bus|track|बस/.test(low)) {
-        reply = isHi() ? 'लाइव बस ट्रैकिंग गुरुकुल ऑनलाइन ऐप के भीतर और छात्र कॉर्नर में उपलब्ध है।' : 'Live Bus Tracking is available inside the Gurukul Online App and Student Corner.';
-      } else if (/safe|emergency|bully|help|सुरक्षा|मदद/.test(low)) {
-        reply = isHi() ? 'आपातकाल में तुरंत 112 या चाइल्डलाइन 1098 पर कॉल करें, अथवा सुरक्षा केंद्र में गोपनीय शिकायत दर्ज करें।' : 'For emergencies, call 112 or Childline 1098 immediately, or file a private report in the Safety Center.';
-      }
-      if (reply) state.chats.push({ id: 'a' + Date.now(), sender: 'school', text: reply, time: now });
-
-      saveState();
-      if (inModal) { openChatModal(); } else { renderView(); }
-    }
-
-    // -------------------------------------------------------
-    // Share / QR Modal & Clean School Poster Generator
-    // -------------------------------------------------------
-    function openShareModal() {
-      const t = T();
-      const url = window.location.href.split('?')[0].split('#')[0];
-      const waMsg = encodeURIComponent(`${isHi() ? state.school.nameHi : state.school.nameEn} — ${t.heroTitle}: ${url}`);
-      openModal(`
-        <div style="padding:22px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;">
-          <div class="flex items-center justify-between" style="width:100%;">
-            <strong class="text-navy" style="font-size:16px;">${t.shareTitle}</strong>
-            <button class="icon-btn" onclick="closeModal()" aria-label="${t.close}">${ico('x', 16)}</button>
-          </div>
-          <div id="qr-container" style="padding:12px;border:1px solid var(--border);border-radius:12px;background:#fff;min-width:194px;min-height:194px;display:flex;align-items:center;justify-content:center;"></div>
-          <div class="flex flex-col gap-2" style="width:100%;">
-            <button class="btn btn-outline btn-block" onclick="copyText('${escapeHtml(url)}')">${ico('copy', 15)}<span>${t.copyLink}</span></button>
-            <a class="btn btn-green btn-block" href="https://wa.me/?text=${waMsg}" target="_blank" rel="noopener">${ico('share', 15, '#fff')}<span>${t.waShare}</span></a>
-            <button class="btn btn-navy btn-block" onclick="downloadQrPoster()">${ico('download', 15, '#fff')}<span>${t.dlPoster}</span></button>
-          </div>
-        </div>
-      `);
-      setTimeout(() => {
-        const box = document.getElementById('qr-container');
-        if (!box) return;
-        box.innerHTML = '';
-        if (typeof QRCode !== 'undefined') {
-          new QRCode(box, { text: url, width: 170, height: 170, colorDark: '#0F2942', colorLight: '#FFFFFF' });
-        } else {
-          box.innerHTML = `<div class="text-xs text-3" style="word-break:break-all;padding:8px;">${escapeHtml(url)}</div>`;
-        }
-      }, 60);
-    }
-
-    function downloadQrPoster() {
-      const qrCanvas = document.querySelector('#qr-container canvas');
-      const qrImg = document.querySelector('#qr-container img');
-      const canvas = document.createElement('canvas');
-      canvas.width = 900; canvas.height = 1200;
-      const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 900, 1200);
-      ctx.fillStyle = '#0F2942'; ctx.fillRect(0, 0, 900, 230);
-      ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
-      ctx.font = 'bold 40px sans-serif';
-      ctx.fillText('Gurukul Online App', 450, 105);
-      ctx.font = '26px sans-serif';
-      ctx.fillStyle = '#DBEAFE';
-      ctx.fillText(state.school.nameEn, 450, 165);
-
-      ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 4;
-      ctx.strokeRect(190, 290, 520, 520);
-      if (qrCanvas) ctx.drawImage(qrCanvas, 220, 320, 460, 460);
-      else if (qrImg && qrImg.complete) ctx.drawImage(qrImg, 220, 320, 460, 460);
-
-      ctx.fillStyle = '#0F2942'; ctx.font = 'bold 30px sans-serif';
-      ctx.fillText('Scan to Download Official App', 450, 890);
-      ctx.fillStyle = '#475569'; ctx.font = '24px sans-serif';
-      ctx.fillText(state.school.addressEn, 450, 960);
-      ctx.fillStyle = '#15803D'; ctx.font = 'bold 26px sans-serif';
-      ctx.fillText(`Helpline: ${state.school.phone1} | ${state.school.phone2}`, 450, 1030);
-      ctx.fillStyle = '#64748B'; ctx.font = '20px sans-serif';
-      ctx.fillText(state.school.website, 450, 1090);
-
-      const a = document.createElement('a');
-      a.href = canvas.toDataURL('image/png');
-      a.download = 'gurukul-app-qr-poster.png';
-      a.click();
-    }
-
-    // -------------------------------------------------------
-    // Student Actions
-    // -------------------------------------------------------
-    function openStoreLink(id) {
-      const st = state.stores.find(x => x.id === id);
-      if (!st) return;
-      state.analytics.storeClicks[id] = (state.analytics.storeClicks[id] || 0) + 1;
-      saveState();
-      const url = safeUrl(st.url);
-      if (url) window.open(url, '_blank', 'noopener');
-    }
-
-    function openFallbackPage() {
-      state.analytics.apkClicks = (state.analytics.apkClicks || 0) + 1;
-      saveState();
-      const ext = safeUrl(state.app.externalLaunchUrl);
-      if (state.app.useExternalPage && ext) window.open(ext, '_blank', 'noopener');
-      else navigate('apk');
-    }
-
-    function downloadDirectApk() {
-      state.analytics.apkClicks = (state.analytics.apkClicks || 0) + 1;
-      saveState();
-      const url = safeUrl(state.app.apkUrl);
-      if (url) window.open(url, '_blank', 'noopener');
-      else openModal(`
-        <div style="padding:24px;display:flex;flex-direction:column;gap:12px;">
-          <strong class="text-navy text-lg">${T().apkPendingTitle}</strong>
-          <p class="text-sm text-2" style="margin:0;">${T().apkPendingMsg}</p>
-          <a href="tel:${escapeHtml(state.school.phone1.replace(/[^\d+]/g, ''))}" class="btn btn-outline">${ico('phone', 15)} ${escapeHtml(state.school.phone1)}</a>
-          <button class="btn btn-navy" onclick="closeModal()">${T().close}</button>
-        </div>`);
-    }
-
-    function submitSafetyReport(e) {
-      e.preventDefault();
-      const anon = document.getElementById('rep-anon').checked;
-      const ticket = 'GRK-' + Math.floor(1000 + Math.random() * 9000);
-      state.reports.unshift({
-        id: ticket,
-        anon,
-        name: anon ? 'Anonymous' : (document.getElementById('rep-name').value.trim() || 'Anonymous'),
-        cls: anon ? '' : document.getElementById('rep-cls').value.trim(),
-        phone: anon ? '' : document.getElementById('rep-phone').value.trim(),
-        category: document.getElementById('rep-cat').value,
-        message: document.getElementById('rep-msg').value.trim(),
-        status: 'Open',
-        reply: '',
-        createdAt: new Date().toLocaleDateString('en-GB')
-      });
-      saveState();
-      e.target.reset();
-      document.getElementById('rep-id-fields').classList.add('hidden');
-      openModal(`
-        <div style="padding:24px;text-align:center;display:flex;flex-direction:column;gap:12px;">
-          <div class="font-bold text-green text-lg">${isHi() ? 'गोपनीय रिपोर्ट दर्ज हो गई' : 'Report Submitted Privately'}</div>
-          <div class="text-sm text-2">${isHi() ? 'अपनी टिकट आईडी सुरक्षित रखें:' : 'Save your private Ticket ID:'}</div>
-          <div class="text-xl font-bold text-navy tabular">${ticket}</div>
-          <button class="btn btn-navy" onclick="copyText('${ticket}'); closeModal();">${ico('copy', 15, '#fff')}<span>Copy Ticket ID</span></button>
-        </div>`);
-    }
-
-    function lookupTicket() {
-      const id = document.getElementById('track-input').value.trim().toUpperCase();
-      const found = state.reports.find(r => r.id === id);
-      const out = document.getElementById('track-output');
-      if (!found) {
-        out.innerHTML = `<div class="text-xs text-red font-semibold mt-1">${isHi() ? 'यह टिकट आईडी इस डिवाइस पर नहीं मिली।' : 'Ticket ID not found.'}</div>`;
-        return;
-      }
-      out.innerHTML = `
-        <div class="card p-3 mt-1" style="background:var(--bg);font-size:13px;">
-          <div class="flex justify-between items-center"><strong>${escapeHtml(found.id)}</strong><span class="badge badge-blue">${escapeHtml(found.status)}</span></div>
-          <div class="text-2 mt-1">${found.reply ? escapeHtml(found.reply) : (isHi() ? 'विद्यालय प्रशासन द्वारा समीक्षा प्रतीक्षित है।' : 'Awaiting school response.')}</div>
-        </div>`;
-    }
-
-    function submitGatePass(e) {
-      e.preventDefault();
-      const id = 'GP-' + Math.floor(1000 + Math.random() * 9000);
-      state.gatePasses.unshift({
-        id,
-        student: document.getElementById('gp-student').value.trim(),
-        cls: document.getElementById('gp-cls').value.trim(),
-        guardian: document.getElementById('gp-guardian').value.trim(),
-        time: document.getElementById('gp-time').value,
-        reason: document.getElementById('gp-reason').value.trim(),
-        status: 'Pending'
-      });
-      saveState();
-      e.target.reset();
-      toast(`Gate Pass Request ${id} submitted.`, 'success');
-    }
-
-    // -------------------------------------------------------
-    // HIDDEN 8-TAB NO-CODE ADMIN CONSOLE
-    // -------------------------------------------------------
-    function viewAdmin() {
-      const tabs = [
-        ['stores', 'Stores & Play Store'],
-        ['apk', 'APK & Release'],
-        ['notice', 'Notice & Student Links'],
-        ['school', 'School Info'],
-        ['reports', `Safety Reports (${state.reports.length})`],
-        ['gates', `Gate Passes (${state.gatePasses.length})`],
-        ['chat', 'Chat & FAQs'],
-        ['security', 'Analytics & Security']
-      ];
-      let body = '';
-
-      if (adminTab === 'stores') {
-        body = `
-          <div class="card p-4" style="background:var(--green-soft);border-color:var(--green-border);font-size:13px;">
-            <strong>Google Play Store Auto-Show Rule:</strong> Keep the Play Store URL blank to keep it completely hidden from students. Paste a valid <code>https://...</code> Play Store URL and click Save to display it prominently at the top automatically.
-          </div>
-          <div class="flex flex-col gap-3">
-            ${state.stores.map(st => `
-              <div class="card p-4" style="display:flex;flex-direction:column;gap:10px;">
-                <div class="flex items-center justify-between flex-wrap gap-2">
-                  <strong class="text-navy">${escapeHtml(st.name)}</strong>
-                  <label class="text-xs font-semibold flex items-center gap-1"><input id="st-v-${st.id}" type="checkbox" ${st.visible ? 'checked' : ''} /> Visible</label>
-                </div>
-                <div class="grid-2">
-                  <input id="st-u-${st.id}" class="input" value="${escapeHtml(st.url)}" placeholder="https://..." />
-                  <select id="st-s-${st.id}" class="select">
-                    <option value="available" ${st.status === 'available' ? 'selected' : ''}>Available</option>
-                    <option value="review" ${st.status === 'review' ? 'selected' : ''}>Under Review</option>
-                    <option value="soon" ${st.status === 'soon' ? 'selected' : ''}>Coming Soon</option>
-                    <option value="hidden" ${st.status === 'hidden' ? 'selected' : ''}>Hidden</option>
-                  </select>
-                </div>
-                <div class="grid-2">
-                  <input id="st-de-${st.id}" class="input" value="${escapeHtml(st.descEn)}" placeholder="Description (English)" />
-                  <input id="st-dh-${st.id}" class="input" value="${escapeHtml(st.descHi)}" placeholder="विवरण (हिंदी)" />
-                </div>
-                <div><button class="btn btn-navy btn-sm" onclick="admSaveStore('${st.id}')">Save Store</button></div>
-              </div>`).join('')}
-          </div>
-          <div class="card p-4" style="display:flex;flex-direction:column;gap:10px;">
-            <strong class="text-navy">External Launching Page Override (Optional)</strong>
-            <input id="ext-lp-url" class="input" value="${escapeHtml(state.app.externalLaunchUrl)}" placeholder="https://..." />
-            <label class="text-xs font-semibold flex items-center gap-2"><input id="ext-lp-use" type="checkbox" ${state.app.useExternalPage ? 'checked' : ''} /> Open external URL instead of built-in Direct APK page</label>
-            <div><button class="btn btn-navy btn-sm" onclick="state.app.externalLaunchUrl=document.getElementById('ext-lp-url').value.trim(); state.app.useExternalPage=document.getElementById('ext-lp-use').checked; saveState(); toast(T().savedOk);">Save Override</button></div>
-          </div>`;
-      } else if (adminTab === 'apk') {
-        body = `
-          <div class="card p-5 grid-2">
-            <div><label class="label">App Name (EN)</label><input id="ak-ne" class="input" value="${escapeHtml(state.app.nameEn)}" /></div>
-            <div><label class="label">App Name (HI)</label><input id="ak-nh" class="input" value="${escapeHtml(state.app.nameHi)}" /></div>
-            <div><label class="label">Version</label><input id="ak-ver" class="input" value="${escapeHtml(state.app.version)}" /></div>
-            <div><label class="label">File Size</label><input id="ak-sz" class="input" value="${escapeHtml(state.app.size)}" /></div>
-            <div><label class="label">Min Android</label><input id="ak-min" class="input" value="${escapeHtml(state.app.minAndroid)}" /></div>
-            <div><label class="label">Direct APK Download URL</label><input id="ak-url" class="input" value="${escapeHtml(state.app.apkUrl)}" placeholder="https://..." /></div>
-            <div style="grid-column:1/-1;"><label class="label">Optional SHA-256 Checksum</label><input id="ak-sha" class="input tabular" value="${escapeHtml(state.app.sha256)}" placeholder="Leave blank to hide File Verification section" /></div>
-            <div><label class="label">What's New (EN)</label><textarea id="ak-we" class="textarea">${escapeHtml(state.app.whatsNewEn)}</textarea></div>
-            <div><label class="label">What's New (HI)</label><textarea id="ak-wh" class="textarea">${escapeHtml(state.app.whatsNewHi)}</textarea></div>
-            <div style="grid-column:1/-1;"><button class="btn btn-navy" onclick="admSaveApk()">Save APK Settings</button></div>
-          </div>`;
-      } else if (adminTab === 'notice') {
-        body = `
-          <div class="card p-5 flex flex-col gap-3">
-            <strong class="text-navy">Top Announcement Banner</strong>
-            <label class="flex items-center gap-2 text-sm font-semibold"><input id="nt-en" type="checkbox" ${state.notice.enabled ? 'checked' : ''} /> Show Notice Banner to Students</label>
-            <select id="nt-tone" class="select">
-              <option value="blue" ${state.notice.tone === 'blue' ? 'selected' : ''}>Info (Blue)</option>
-              <option value="amber" ${state.notice.tone === 'amber' ? 'selected' : ''}>Advisory (Amber)</option>
-              <option value="red" ${state.notice.tone === 'red' ? 'selected' : ''}>Urgent (Red)</option>
-            </select>
-            <input id="nt-te" class="input" value="${escapeHtml(state.notice.textEn)}" placeholder="Notice text (English)" />
-            <input id="nt-th" class="input" value="${escapeHtml(state.notice.textHi)}" placeholder="सूचना संदेश (हिंदी)" />
-            <div><button class="btn btn-navy btn-sm" onclick="admSaveNotice()">Save Notice</button></div>
-          </div>
-          <div class="card p-5 flex flex-col gap-3">
-            <strong class="text-navy">Student Corner Links</strong>
-            ${state.studentLinks.map((l, i) => `
-              <div class="card p-3" style="background:var(--bg);display:flex;flex-direction:column;gap:8px;">
-                <div class="flex justify-between items-center">
-                  <strong class="text-xs text-navy">${escapeHtml(l.titleEn)}</strong>
-                  <label class="text-xs flex items-center gap-1"><input id="sl-e-${i}" type="checkbox" ${l.enabled ? 'checked' : ''} /> Enabled</label>
-                </div>
-                <div class="grid-2">
-                  <input id="sl-te-${i}" class="input" value="${escapeHtml(l.titleEn)}" placeholder="Title EN" />
-                  <input id="sl-th-${i}" class="input" value="${escapeHtml(l.titleHi)}" placeholder="Title HI" />
-                </div>
-                <input id="sl-u-${i}" class="input" value="${escapeHtml(l.url)}" placeholder="https://... (leave empty for In-App)" />
-                <div><button class="btn btn-outline btn-sm" onclick="admSaveLink(${i})">Save</button></div>
-              </div>`).join('')}
-          </div>`;
-      } else if (adminTab === 'school') {
-        const s = state.school;
-        body = `
-          <div class="card p-5 grid-2">
-            <div><label class="label">School Name (EN)</label><input id="sc-ne" class="input" value="${escapeHtml(s.nameEn)}" /></div>
-            <div><label class="label">School Name (HI)</label><input id="sc-nh" class="input" value="${escapeHtml(s.nameHi)}" /></div>
-            <div><label class="label">Operated By (EN)</label><input id="sc-oe" class="input" value="${escapeHtml(s.operatorEn)}" /></div>
-            <div><label class="label">Operated By (HI)</label><input id="sc-oh" class="input" value="${escapeHtml(s.operatorHi)}" /></div>
-            <div><label class="label">Address (EN)</label><input id="sc-ae" class="input" value="${escapeHtml(s.addressEn)}" /></div>
-            <div><label class="label">Address (HI)</label><input id="sc-ah" class="input" value="${escapeHtml(s.addressHi)}" /></div>
-            <div><label class="label">Public Helpline 1</label><input id="sc-p1" class="input" value="${escapeHtml(s.phone1)}" /></div>
-            <div><label class="label">Public Helpline 2</label><input id="sc-p2" class="input" value="${escapeHtml(s.phone2)}" /></div>
-            <div><label class="label">Official Email</label><input id="sc-em" class="input" value="${escapeHtml(s.email)}" /></div>
-            <div><label class="label">Website URL</label><input id="sc-wb" class="input" value="${escapeHtml(s.website)}" /></div>
-            <div style="grid-column:1/-1;"><label class="label">Logo URL</label><input id="sc-lg" class="input" value="${escapeHtml(s.logoUrl)}" /></div>
-            <div style="grid-column:1/-1;"><button class="btn btn-navy" onclick="admSaveSchool()">Save School Info</button></div>
-          </div>`;
-      } else if (adminTab === 'reports') {
-        body = `
-          <div class="card p-5 flex flex-col gap-3">
-            <div class="flex justify-between items-center"><strong class="text-navy">Safety Reports</strong><button class="btn btn-outline btn-sm" onclick="exportReportsCsv()">Export CSV</button></div>
-            ${state.reports.length ? state.reports.map((r, i) => `
-              <div class="card p-4" style="background:var(--bg);display:flex;flex-direction:column;gap:8px;">
-                <div class="flex justify-between flex-wrap gap-2"><strong>${escapeHtml(r.id)} · ${escapeHtml(r.category)}</strong><span class="badge badge-blue">${escapeHtml(r.status)}</span></div>
-                <div class="text-xs text-3">${escapeHtml(r.name)} ${r.cls ? `· Class ${escapeHtml(r.cls)}` : ''} ${r.phone ? `· ${escapeHtml(r.phone)}` : ''} · ${escapeHtml(r.createdAt)}</div>
-                <div class="text-sm">${escapeHtml(r.message)}</div>
-                <div class="flex flex-wrap gap-2">
-                  <select id="rp-st-${i}" class="select" style="width:150px;"><option ${r.status === 'Open' ? 'selected' : ''}>Open</option><option ${r.status === 'In Review' ? 'selected' : ''}>In Review</option><option ${r.status === 'Resolved' ? 'selected' : ''}>Resolved</option></select>
-                  <input id="rp-re-${i}" class="input" style="flex:1;min-width:180px;" value="${escapeHtml(r.reply)}" placeholder="Official reply shown to student via Ticket ID" />
-                  <button class="btn btn-navy btn-sm" onclick="state.reports[${i}].status=document.getElementById('rp-st-${i}').value; state.reports[${i}].reply=document.getElementById('rp-re-${i}').value.trim(); saveState(); renderView(); toast(T().savedOk);">Update</button>
-                  <button class="btn btn-outline btn-sm" onclick="state.reports.splice(${i},1); saveState(); renderView();">${ico('trash', 14, '#DC2626')}</button>
-                </div>
-              </div>`).join('') : '<div class="text-sm text-3">No safety reports submitted yet.</div>'}
-          </div>`;
-      } else if (adminTab === 'gates') {
-        body = `
-          <div class="card p-5 flex flex-col gap-3">
-            <div class="flex justify-between items-center"><strong class="text-navy">Guardian Gate Pass Requests</strong><button class="btn btn-outline btn-sm" onclick="exportGatesCsv()">Export CSV</button></div>
-            ${state.gatePasses.length ? state.gatePasses.map((g, i) => `
-              <div class="card p-4 flex flex-wrap justify-between items-center gap-3" style="background:var(--bg);">
-                <div>
-                  <div class="font-bold text-navy">${escapeHtml(g.id)} · ${escapeHtml(g.student)} (${escapeHtml(g.cls)})</div>
-                  <div class="text-xs text-2">${escapeHtml(g.guardian)} · ${escapeHtml(g.time)} · ${escapeHtml(g.reason)}</div>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="badge ${g.status === 'Approved' ? 'badge-green' : g.status === 'Rejected' ? 'badge-red' : 'badge-amber'}">${escapeHtml(g.status)}</span>
-                  <button class="btn btn-green btn-sm" onclick="state.gatePasses[${i}].status='Approved'; saveState(); renderView();">Approve</button>
-                  <button class="btn btn-red btn-sm" onclick="state.gatePasses[${i}].status='Rejected'; saveState(); renderView();">Reject</button>
-                  <button class="btn btn-outline btn-sm" onclick="state.gatePasses.splice(${i},1); saveState(); renderView();">${ico('trash', 14)}</button>
-                </div>
-              </div>`).join('') : '<div class="text-sm text-3">No gate pass requests yet.</div>'}
-          </div>`;
-      } else if (adminTab === 'chat') {
-        body = `
-          <div class="card p-5 flex flex-col gap-3">
-            <strong class="text-navy">Reply to Helpdesk Chat</strong>
-            <form onsubmit="admReplyChat(event)" class="flex gap-2">
-              <input name="reply" class="input" required placeholder="Type official school reply..." />
-              <button type="submit" class="btn btn-navy">Send Reply</button>
-            </form>
-          </div>
-          <div class="card p-5 flex flex-col gap-3">
-            <strong class="text-navy">Manage Bilingual FAQs</strong>
-            ${state.faqs.map((f, i) => `
-              <div class="card p-3 flex justify-between items-start gap-2" style="background:var(--bg);">
-                <div class="text-xs"><strong>${escapeHtml(f.qEn)}</strong><div class="text-2 mt-1">${escapeHtml(f.aEn)}</div></div>
-                <button class="btn btn-outline btn-sm" onclick="state.faqs.splice(${i},1); saveState(); renderView();">${ico('trash', 14, '#DC2626')}</button>
-              </div>`).join('')}
-            <form onsubmit="admAddFaq(event)" class="grid-2" style="padding-top:8px;border-top:1px solid var(--border);">
-              <input name="qe" class="input" required placeholder="Question (English)" />
-              <input name="qh" class="input" required placeholder="प्रश्न (हिंदी)" />
-              <textarea name="ae" class="textarea" required placeholder="Answer (English)"></textarea>
-              <textarea name="ah" class="textarea" required placeholder="उत्तर (हिंदी)"></textarea>
-              <div style="grid-column:1/-1;"><button type="submit" class="btn btn-accent btn-sm">Add FAQ</button></div>
-            </form>
-          </div>`;
-      } else {
-        const clicks = Object.entries(state.analytics.storeClicks);
-        const maxC = Math.max(1, ...clicks.map(c => c[1]), state.analytics.apkClicks || 1);
-        body = `
-          <div class="grid-3">
-            <div class="card p-4"><div class="text-xs text-3 font-semibold">Hub Visits</div><div class="text-xl font-bold text-navy tabular mt-1">${state.analytics.visits}</div></div>
-            <div class="card p-4"><div class="text-xs text-3 font-semibold">Direct APK Clicks</div><div class="text-xl font-bold text-navy tabular mt-1">${state.analytics.apkClicks}</div></div>
-            <div class="card p-4"><div class="text-xs text-3 font-semibold">Play Store Visibility</div><div class="text-sm font-bold text-green mt-2">${isPlayStoreVisible() ? 'VISIBLE' : 'HIDDEN (URL Empty)'}</div></div>
-          </div>
-          <div class="card p-5 flex flex-col gap-3">
-            <div class="flex justify-between items-center"><strong class="text-navy">Store Click Counters</strong><button class="btn btn-outline btn-sm" onclick="state.analytics={visits:0,apkClicks:0,storeClicks:{playstore:0,indus:0,vivo:0,oppo:0,samsung:0,xiaomi:0}}; saveState(); renderView(); toast('Counters reset','info');">Reset Counters</button></div>
-            ${clicks.map(([k, v]) => `<div><div class="flex justify-between text-xs"><span>${escapeHtml(k)}</span><strong class="tabular">${v}</strong></div><div class="bar-track mt-1"><div class="bar-fill" style="width:${Math.round(v / maxC * 100)}%;"></div></div></div>`).join('')}
-          </div>
-          <form class="card p-5 grid-2" onsubmit="admChangePasscode(event)">
-            <div style="grid-column:1/-1;"><strong class="text-navy">Change Admin Passcode</strong></div>
-            <input id="cp-old" type="password" class="input" required placeholder="Current Passcode" />
-            <input id="cp-new" type="password" class="input" required minlength="6" placeholder="New Passcode (min 6 chars)" />
-            <div style="grid-column:1/-1;"><button type="submit" class="btn btn-navy btn-sm">Update Passcode</button></div>
-          </form>
-          <div class="card p-5 flex flex-wrap gap-2">
-            <button class="btn btn-green btn-sm" onclick="exportConfigJson()">Export Config JSON</button>
-            <label class="btn btn-outline btn-sm" style="cursor:pointer;">Import Config JSON<input type="file" accept=".json" class="hidden" onchange="importConfigJson(event)" /></label>
-            <button class="btn btn-red btn-sm" onclick="localStorage.removeItem('${STORAGE_KEY}'); state=structuredClone(DEFAULT_STATE); ensurePasscodeHash(); renderShell(); renderView(); toast('Reset complete','info');">Reset to Defaults</button>
-          </div>`;
-      }
-
-      return `
-        <div class="flex items-center justify-between flex-wrap gap-3">
-          <h1 class="text-xl font-bold text-navy" style="margin:0;">${T().authTitle}</h1>
-          <button class="btn btn-red btn-sm" onclick="lockAndExitAdmin()">${ico('lock', 14, '#fff')}<span>${T().lockExit}</span></button>
-        </div>
-        <div class="tabs">
-          ${tabs.map(([id, lbl]) => `<button class="tab-btn ${adminTab === id ? 'active' : ''}" onclick="adminTab='${id}'; renderView();">${escapeHtml(lbl)}</button>`).join('')}
-        </div>
-        ${body}`;
-    }
-
-    // Admin Save Handlers
-    function admSaveStore(id) {
-      const st = state.stores.find(x => x.id === id); if (!st) return;
-      st.visible = document.getElementById(`st-v-${id}`).checked;
-      st.url = document.getElementById(`st-u-${id}`).value.trim();
-      st.status = document.getElementById(`st-s-${id}`).value;
-      st.descEn = document.getElementById(`st-de-${id}`).value.trim();
-      st.descHi = document.getElementById(`st-dh-${id}`).value.trim();
-      saveState(); toast(T().savedOk);
-    }
-    function admSaveApk() {
-      state.app.nameEn = document.getElementById('ak-ne').value.trim();
-      state.app.nameHi = document.getElementById('ak-nh').value.trim();
-      state.app.version = document.getElementById('ak-ver').value.trim();
-      state.app.size = document.getElementById('ak-sz').value.trim();
-      state.app.minAndroid = document.getElementById('ak-min').value.trim();
-      state.app.apkUrl = document.getElementById('ak-url').value.trim();
-      state.app.sha256 = document.getElementById('ak-sha').value.trim();
-      state.app.whatsNewEn = document.getElementById('ak-we').value.trim();
-      state.app.whatsNewHi = document.getElementById('ak-wh').value.trim();
-      saveState(); toast(T().savedOk);
-    }
-    function admSaveNotice() {
-      state.notice.enabled = document.getElementById('nt-en').checked;
-      state.notice.tone = document.getElementById('nt-tone').value;
-      state.notice.textEn = document.getElementById('nt-te').value.trim();
-      state.notice.textHi = document.getElementById('nt-th').value.trim();
-      saveState(); renderShell(); toast(T().savedOk);
-    }
-    function admSaveLink(i) {
-      state.studentLinks[i].enabled = document.getElementById(`sl-e-${i}`).checked;
-      state.studentLinks[i].titleEn = document.getElementById(`sl-te-${i}`).value.trim();
-      state.studentLinks[i].titleHi = document.getElementById(`sl-th-${i}`).value.trim();
-      state.studentLinks[i].url = document.getElementById(`sl-u-${i}`).value.trim();
-      saveState(); toast(T().savedOk);
-    }
-    function admSaveSchool() {
-      const s = state.school;
-      s.nameEn = document.getElementById('sc-ne').value.trim();
-      s.nameHi = document.getElementById('sc-nh').value.trim();
-      s.operatorEn = document.getElementById('sc-oe').value.trim();
-      s.operatorHi = document.getElementById('sc-oh').value.trim();
-      s.addressEn = document.getElementById('sc-ae').value.trim();
-      s.addressHi = document.getElementById('sc-ah').value.trim();
-      s.phone1 = document.getElementById('sc-p1').value.trim();
-      s.phone2 = document.getElementById('sc-p2').value.trim();
-      s.email = document.getElementById('sc-em').value.trim();
-      s.website = document.getElementById('sc-wb').value.trim();
-      s.logoUrl = document.getElementById('sc-lg').value.trim();
-      saveState(); renderShell(); toast(T().savedOk);
-    }
-    function admReplyChat(e) {
-      e.preventDefault();
-      state.chats.push({ id: 'a' + Date.now(), sender: 'school', text: e.target.reply.value.trim(), time: new Date().toTimeString().slice(0, 5) });
-      saveState(); e.target.reset(); toast(T().savedOk);
-    }
-    function admAddFaq(e) {
-      e.preventDefault();
-      state.faqs.push({ id: 'fq' + Date.now(), qEn: e.target.qe.value.trim(), qHi: e.target.qh.value.trim(), aEn: e.target.ae.value.trim(), aHi: e.target.ah.value.trim() });
-      saveState(); renderView(); toast(T().savedOk);
-    }
-    async function admChangePasscode(e) {
-      e.preventDefault();
-      const oldHash = await sha256Hex(document.getElementById('cp-old').value);
-      if (oldHash !== state.passcodeHash) { toast(T().authWrong, 'error'); return; }
-      state.passcodeHash = await sha256Hex(document.getElementById('cp-new').value);
-      saveState(); e.target.reset(); toast(T().savedOk);
-    }
-    function exportCsv(rows, filename) {
-      const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = filename; a.click();
-    }
-    function exportReportsCsv() {
-      exportCsv([['Ticket ID', 'Date', 'Category', 'Name', 'Class', 'Phone', 'Status', 'Message', 'Reply'], ...state.reports.map(r => [r.id, r.createdAt, r.category, r.name, r.cls, r.phone, r.status, r.message, r.reply])], 'gurukul-safety-reports.csv');
-    }
-    function exportGatesCsv() {
-      exportCsv([['Pass ID', 'Student', 'Class', 'Guardian', 'Time', 'Reason', 'Status'], ...state.gatePasses.map(g => [g.id, g.student, g.cls, g.guardian, g.time, g.reason, g.status])], 'gurukul-gate-passes.csv');
-    }
-    function exportConfigJson() {
-      const clean = { ...state }; delete clean.passcodeHash;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json' }));
-      a.download = 'gurukul-hub-config.json'; a.click();
-    }
-    function importConfigJson(e) {
-      const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          const keepHash = state.passcodeHash;
-          state = { ...structuredClone(DEFAULT_STATE), ...parsed, passcodeHash: keepHash };
-          saveState(); renderShell(); renderView(); toast(T().savedOk);
-        } catch { toast('Invalid JSON', 'error'); }
-      };
-      r.readAsText(f);
-    }
-
-    // Boot
-    (async function init() {
-      await ensurePasscodeHash();
-      state.analytics.visits = (state.analytics.visits || 0) + 1;
-      saveState();
-      document.documentElement.lang = state.lang;
-      renderShell();
-      renderView();
-      checkUrlAdminTrigger();
-    })();
   </script>
 </body>
 </html>
